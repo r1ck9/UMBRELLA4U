@@ -1465,7 +1465,7 @@ html.umbrella-translated h3{text-wrap:balance;overflow-wrap:normal;word-break:no
 @media (prefers-reduced-motion:reduce){.fd-stk{animation:none}}
 
 /* crisis help screen */
-.crisis-screen{position:fixed; inset:0; z-index:200; overflow-y:auto; background:var(--panel); color:var(--ink); padding:24px 18px; outline:none}
+.crisis-screen{position:fixed; inset:0; z-index:2147483647; overflow-y:auto; background:var(--panel); color:var(--ink); padding:24px 18px; outline:none}
 .crisis-body{max-width:520px; margin:0 auto; padding:max(12px,4vh) 0}
 .crisis-body h2{font-size:30px; margin:0 0 10px}
 .crisis-body p{font-size:16px; line-height:1.55}
