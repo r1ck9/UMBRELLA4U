@@ -8,7 +8,8 @@ import { CATEGORIES } from '@/lib/categories'
 import { WEEKLY_PROMPT } from '@/lib/prompt'
 import { DAILY_STORY_LIMIT } from '@/lib/config'
 import { track } from '@/lib/analytics'
-import { CRISIS, CRISIS_MESSAGE } from '@/lib/crisis'
+import { isCrisis } from '@/lib/crisis'
+import CrisisScreen from '@/components/CrisisScreen'
 import GiphyPicker from '@/components/GiphyPicker'
 import PhotoPicker from '@/components/PhotoPicker'
 import CustomSelect from '@/components/CustomSelect'
@@ -111,6 +112,8 @@ export default function Composer() {
   const [agreed, setAgreed] = useState(false)
   const [busy, setBusy] = useState(false)
   const [rejected, setRejected] = useState('')
+  const [crisis, setCrisis] = useState(false)           // help screen open?
+  const [canContinue, setCanContinue] = useState(false) // moderators can be alerted, so posting may go on
   const [prompt, setPrompt] = useState(null)
   const [channels, setChannels] = useState([])       // the current user's channels
   const [channelId, setChannelId] = useState('')     // chosen channel (non-anonymous only)
@@ -190,14 +193,22 @@ export default function Composer() {
   // Gently steer heavy posts toward "Just listen" so someone sharing something
   // hard isn't met with unsolicited advice, unless they've chosen an intent.
   useEffect(() => {
-    const isHeavy = CRISIS.test(text)
+    const isHeavy = isCrisis(text)
     setHeavy(isHeavy)
     if (!intentTouched) setIntent(isHeavy ? 'listen' : 'similar')
   }, [text, intentTouched])
 
-  function startShare() {
+  // True when this post (or its poll) should be flagged for a moderator.
+  const needsCare = () => isCrisis(text) || (pollOn && pollOpts.some(isCrisis))
+
+  function startShare(safe = false) {
     if (!text.trim()) return
-    if (CRISIS.test(text)) { alert(CRISIS_MESSAGE); return }
+    if (!safe && needsCare()) {
+      setCanContinue(false); setCrisis(true)
+      // The button appears only if crisis_flag.sql is live, so nothing posts unflagged.
+      supabase?.rpc('crisis_flag_ready').then(({ data }) => setCanContinue(data === true))
+      return
+    }
     if (HARM(text)) { setRejected(REJECT_MSG); return }
     if (EMAIL.test(text)) { setRejected(PII_MSG); return }
     if (pollOn) {
@@ -260,6 +271,17 @@ export default function Composer() {
       else if (/daily_story_limit/i.test(error.message)) setRejected(`You've shared your ${DAILY_STORY_LIMIT} stories for today. Come back tomorrow, a fresh page, a fresh start. ☂`)
       else alert(error.message)
       return
+    }
+
+    // Flag before anything else. If the flag fails, take the post back down.
+    if (needsCare()) {
+      const { error: fe } = await supabase.rpc('flag_crisis_story', { sid: created.id })
+      if (fe) {
+        await supabase.from('stories').delete().eq('id', created.id)
+        setBusy(false); setConfirming(false)
+        setRejected('We couldn’t reach the moderators, so this wasn’t posted. Your words are still here.')
+        return
+      }
     }
 
     // The private Storage policy accepts a photo only after this authenticated
@@ -460,7 +482,7 @@ export default function Composer() {
             </label>
             <div className="row end">
               <button className="btn ghost sm" disabled={closing} onClick={() => { if (text.trim()) track('compose_abandon'); closeComposer() }}>Cancel</button>
-              <button className="btn prim sm" onClick={startShare}>☂ Share</button>
+              <button className="btn prim sm" onClick={() => startShare()}>☂ Share</button>
             </div>
           </div>
         </div>
@@ -488,6 +510,8 @@ export default function Composer() {
         </div>
       ), document.body)}
 
+      {crisis && <CrisisScreen closeLabel="Go back to my post" onClose={() => setCrisis(false)}
+        onContinue={canContinue ? () => { setCrisis(false); startShare(true) } : undefined} />}
     </>
   )
 }

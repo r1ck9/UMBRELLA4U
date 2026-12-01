@@ -6,7 +6,8 @@ import { supabase } from '@/lib/supabase'
 import { DAILY_UMBRELLA_LIMIT } from '@/lib/config'
 import { getMe, getMyStoryIds } from '@/lib/me'
 import { earnedBadges } from '@/lib/badges'
-import { CRISIS, CRISIS_MESSAGE } from '@/lib/crisis'
+import { isCrisis } from '@/lib/crisis'
+import CrisisScreen from '@/components/CrisisScreen'
 import { accentStyle } from '@/lib/palette'
 import { giphyImageUrl } from '@/lib/giphy'
 import StoryPhoto from '@/components/StoryPhoto'
@@ -84,6 +85,7 @@ export default function StoryCard({ story }) {
   const [revealed, setRevealed] = useState(!story.content_warning)
   const [noteText, setNoteText] = useState('')
   const [sent, setSent] = useState('')
+  const [crisis, setCrisis] = useState(false)
   const [me, setMe] = useState({ userId: null, isModerator: false })
   const [mine, setMine] = useState(false)   // is this story mine? (covers anonymous posts)
   const [removed, setRemoved] = useState(false)
@@ -284,7 +286,7 @@ export default function StoryCard({ story }) {
 
   async function openUmbrella(note) {
     if (opened || isOwn) return
-    if (note && CRISIS.test(note)) { alert(CRISIS_MESSAGE); return }
+    if (note && isCrisis(note)) { setCrisis(true); return }
     if (note && /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(note)) {
       alert('Take the email out of your note. Everyone stays anonymous here. 💛'); return
     }
@@ -482,6 +484,7 @@ export default function StoryCard({ story }) {
           </div>
         </div>
       )}
+      {crisis && <CrisisScreen closeLabel="Go back to my note" onClose={() => setCrisis(false)} />}
       {sent && <div className="sent">☂ Sent: &ldquo;{sent}&rdquo;</div>}
     </article>
   )

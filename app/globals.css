@@ -1463,3 +1463,24 @@ html.umbrella-translated h3{text-wrap:balance;overflow-wrap:normal;word-break:no
   .panel.streak::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 8 L61 36 L91 38 L67 57 L75 87 L50 70 L25 87 L33 57 L9 38 L39 36 Z' fill='%23ffc94d' stroke='%23faf7ff' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E")}
 }
 @media (prefers-reduced-motion:reduce){.fd-stk{animation:none}}
+
+/* crisis help screen */
+.crisis-screen{position:fixed; inset:0; z-index:200; overflow-y:auto; background:var(--panel); color:var(--ink); padding:24px 18px; outline:none}
+.crisis-body{max-width:520px; margin:0 auto; padding:max(12px,4vh) 0}
+.crisis-body h2{font-size:30px; margin:0 0 10px}
+.crisis-body p{font-size:16px; line-height:1.55}
+.crisis-links{display:grid; gap:10px; margin:18px 0}
+.crisis-links a{display:block; min-height:44px; padding:12px 16px; border:1.5px solid var(--shelter); border-radius:14px;
+  color:var(--shelter-deep); font-weight:700; font-size:17px; text-decoration:none}
+.crisis-links a.crisis-main{background:var(--shelter); color:var(--on-accent)}
+.crisis-links small{display:block; font-weight:500; font-size:13.5px; margin-top:2px}
+.crisis-links a:focus-visible,.crisis-body button:focus-visible{outline:3px solid currentColor; outline-offset:2px}
+.crisis-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+.crisis-body .crisis-fine{font-size:13.5px; color:var(--ink-2)}
+
+/* The Clearing (inbox) */
+.clearing{background:var(--panel); border:1px solid var(--rain-2); border-radius:14px; padding:14px 16px; margin:0 0 10px}
+.clearing h3{margin:0 0 4px; font-size:17px}
+.clearing p{margin:0 0 4px; font-size:14px; overflow-wrap:anywhere}
+.clearing small{display:block; margin-top:8px; color:var(--ink-3)}
+.clearing-done:empty{display:none}

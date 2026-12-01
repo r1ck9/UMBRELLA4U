@@ -31,8 +31,9 @@ export default function ReportsList() {
     const grouped = {}
     ;(reports || []).forEach((r) => { (grouped[r.target_id] = grouped[r.target_id] || []).push(r) })
     const items = Object.keys(grouped)
-      .map((sid) => ({ story: byId[sid], count: grouped[sid].length }))
+      .map((sid) => ({ story: byId[sid], count: grouped[sid].length, crisis: grouped[sid].some((r) => r.reason === 'crisis') }))
       .filter((it) => it.story) // skip already-deleted stories
+      .sort((a, b) => Number(b.crisis) - Number(a.crisis)) // crisis flags first
 
     // Community-flagged (enough members marked "not relevant here")
     const { data: flagged } = await supabase.from('stories')
@@ -71,7 +72,7 @@ export default function ReportsList() {
       {state.items.map((it, i) => (
         <div className="ibx new" key={'r' + i}>
           <div className="ibx-orig">
-            <div className="l">🛑 <CountUpNumber value={it.count} /> report{it.count !== 1 ? 's' : ''} · {it.story.category}{it.story.anonymous ? ' · anonymous' : ''}</div>
+            <div className="l">{it.crisis && <b>CRISIS FLAG, follow the escalation plan · </b>}🛑 <CountUpNumber value={it.count} /> report{it.count !== 1 ? 's' : ''} · {it.story.category}{it.story.anonymous ? ' · anonymous' : ''}</div>
             <p>&ldquo;{it.story.text}&rdquo;</p>
             {giphyImageUrl(it.story.giphy_id) && (
               <figure className="mod-giphy-wrap">

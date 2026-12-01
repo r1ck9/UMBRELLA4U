@@ -1,6 +1,7 @@
 import TopBar from '@/components/TopBar'
 import Nav from '@/components/Nav'
 import Rail from '@/components/Rail'
+import ClearingPrompts from '@/components/ClearingPrompts'
 import InboxList from '@/components/InboxList'
 import EnableWebPush from '@/components/EnableWebPush'
 
@@ -16,6 +17,7 @@ export default function Inbox() {
             The umbrellas and words your stories received.
           </p>
           <EnableWebPush />
+          <ClearingPrompts />
           <InboxList />
         </main>
         <Rail />
