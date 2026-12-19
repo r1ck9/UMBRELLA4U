@@ -152,8 +152,11 @@ const total = items.length;
 const progress = () => {
   $('#load').textContent = loaded < total ? `Hanging artwork ${loaded} of ${total}` : `${total} artworks hung`;
   $('#bar').style.transform = `scaleX(${loaded / total})`;
-  if (loaded >= total) { $('#intro-go').disabled = false; $('#intro-go').textContent = 'Start walking'; $('#intro-go').focus(); }
+  if (loaded >= 12) ready();
 };
+// the first room is enough to start; the rest keep hanging while you walk
+const ready = () => { const b = $('#intro-go'); if (!b.disabled) return; b.disabled = false; b.textContent = 'Start walking'; if (!$('#intro').hidden) b.focus(); };
+setTimeout(ready, 5000);
 progress();
 items.forEach(a => {
   const r = a.w / a.h;
