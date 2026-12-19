@@ -29,7 +29,39 @@ h1,h2,h3,p{margin:0}
 .skip{position:absolute;left:16px;top:-60px;z-index:50;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none}
 .skip:focus{top:12px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
-section{padding:clamp(72px,11vh,128px) 0}
+section{padding:clamp(72px,11vh,128px) 0;position:relative;overflow:clip}
+main>section>.wrap{position:relative;z-index:1}
+.splat.behind{z-index:-1}
+.paint-host{position:relative}
+/* painted step numbers */
+.steps li{position:relative}
+.steps li::before{position:relative;z-index:1;color:#fff!important;width:44px;height:44px;display:grid!important;place-items:center;margin-bottom:12px!important}
+.steps li .splat{left:-8px;top:10px;--s:60px}
+/* the year of an entry */
+.journey{background:radial-gradient(ellipse 80% 60% at 50% 60%,#f4f0ed,var(--bg))}
+.jbox{position:relative;height:clamp(380px,52vh,500px);margin-top:clamp(20px,3vh,40px)}
+.jbox .route{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.jbox .route path{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round;opacity:.45}
+.jbox .route path.done{stroke:var(--accent);stroke-dasharray:none;opacity:1;stroke-width:3}
+.jbox .stops{list-style:none;margin:0;padding:0}
+.jbox .stops li{position:absolute;z-index:2;transform:translate(-50%,-50%);width:min(230px,22vw);display:flex;flex-direction:column;align-items:center;text-align:center}
+.jbox .stops i{width:22px;height:22px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2.5px var(--ink);transition:background-color .3s,box-shadow .3s}
+.jbox .stops li.hit i{background:var(--accent);box-shadow:0 0 0 2.5px var(--accent),0 0 0 9px rgba(15,125,69,.15)}
+.jbox .stops .lab{position:absolute;top:var(--ly,34px);width:100%}
+.jbox .stops li::after{content:"";position:absolute;left:50%;top:20px;height:calc(var(--ly,34px) - 26px);border-left:2px dotted rgba(43,38,34,.3);z-index:-1}
+.jbox .stops b{display:block;font-size:clamp(17px,1.4vw,21px);font-weight:600;letter-spacing:-.01em}
+.jbox .stops span{display:block;font-size:15px;color:var(--soft);line-height:1.4;margin-top:2px}
+.jcard{all:unset;position:absolute;z-index:3;left:0;top:0;width:clamp(140px,12vw,196px);background:#fbfaf7;padding:9px;box-shadow:0 0 0 2px var(--ink),0 26px 40px -18px rgba(43,38,34,.55);will-change:transform;cursor:pointer}
+.jcard img{display:block;width:100%;aspect-ratio:4/3.2;object-fit:cover}
+.jcard:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.jcard .stamps{position:absolute;inset:-14px -18px auto auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}
+.jcard .stamps em{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--accent);color:#fff;transform:rotate(4deg) scale(1.6);opacity:0;transition:transform .35s cubic-bezier(.3,1.8,.5,1),opacity .2s}
+.jcard .stamps em.on{transform:rotate(4deg);opacity:1}
+.jcard .stamps em:nth-child(2){background:#f0b429;color:#1f1b18}.jcard .stamps em:nth-child(3){background:var(--ink)}.jcard .stamps em:nth-child(4){background:#c43b30}
+.journey .album{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:clamp(16px,3vh,32px);padding-top:22px;border-top:1px solid var(--line);font-size:16px;color:var(--soft)}
+.journey .album b{color:var(--ink)}
+@media(max-width:640px){.jbox{height:590px}.jbox .stops li::after{display:none}.jbox .stops li{width:22px}.jbox .stops .lab{top:-4px!important;left:36px;width:calc(100vw - 2*var(--gut) - 190px);text-align:left}.jbox .stops b{font-size:17px}.jbox .stops span{font-size:14px}.jcard{width:128px;padding:6px}}
+.dark .drips{color:inherit}
 h2{font-size:clamp(32px,4vw,54px);line-height:1.04;letter-spacing:-.03em;font-weight:600;max-width:16ch}
 .lead{font-size:clamp(18px,1.45vw,21px);color:var(--soft);max-width:46ch;margin-top:18px}
 .muted{color:var(--soft)}
@@ -241,6 +273,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
 
 <main id="main">
  <section class="hero" aria-labelledby="h1">
+  <i class="splat" data-c="green" data-seed="11" style="--s:clamp(160px,20vw,300px);left:-5%;top:6%;opacity:.9"></i><i class="splat" data-c="gold" data-seed="23" style="--s:clamp(120px,15vw,230px);right:-3%;top:22%"></i><i class="splat" data-c="pink" data-seed="5" style="--s:clamp(50px,5vw,80px);left:18%;top:58%"></i><i class="splat" data-c="blue" data-seed="41" style="--s:clamp(60px,6vw,96px);right:20%;top:8%"></i>
   <div class="ring-wrap" aria-hidden="true"><div class="ring" id="ring"></div></div>
   <p class="word" data-enter><span>Embrace</span><small>the 2027 theme</small></p>
   <button class="pause" id="pause" type="button" aria-pressed="false">Pause motion</button>
@@ -259,7 +292,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
   <div class="wrap">
    <div class="split">
     <div class="body">
-     <h2 id="wall-h">Past entries, pressed out of 2,000 pins</h2>
+     <h2 id="wall-h">Past entries, pressed out of <span class="brush" data-c="gold" data-seed="3">2,000 pins</span></h2>
      <p class="lead">Each picture on this wall was painted by a young artist in an earlier CreArt year. Move over it to push the pins, and select it to find the painting in the 3D gallery.</p>
      <div class="now"><span class="pair"><button class="btn sec sm" id="wall-prev" type="button" aria-label="Previous painting">Back</button><button class="btn sec sm" id="wall-next" type="button">Next painting</button></span><span aria-live="polite"><b id="wall-t">Artwork 18</b><span id="wall-a">Artist 18</span><small id="wall-n">1 of 8</small></span></div>
     </div>
@@ -272,11 +305,11 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
   <div class="wrap">
    <div class="split">
     <div class="body">
-     <h2 id="about-h">A stage for young artists since 2016</h2>
+     <h2 id="about-h">A stage for <span class="brush" data-c="mint" data-seed="8">young artists</span> since 2016</h2>
      <p class="lead">CreArt Canada started in Greater Vancouver in 2016. It was the first international painting and design competition for children and youth held in Canada.</p>
      <p style="margin-top:22px;font-size:17px">Three non-profits run it together: NPC Arts Foundation organizes, with R Space Art Development Foundation and the North American Youth Arts &amp; Culture Foundation as co-organizers. The goal has stayed the same since the first year. Young artists get a professional stage, a real jury and an audience.</p>
     </div>
-    <figure class="fr"><img src="art/a29.jpg" alt="A painting of two white doves above two hands reaching toward a small globe, from a past CreArt entry" loading="lazy"></figure>
+    <figure class="fr paint-host"><i class="splat behind" data-c="red" data-seed="17" style="--s:58%;left:-22%;bottom:-24%"></i><i class="splat behind" data-c="gold" data-seed="29" style="--s:26%;right:-10%;top:-9%"></i><img src="art/a29.jpg" alt="A painting of two white doves above two hands reaching toward a small globe, from a past CreArt entry" loading="lazy"></figure>
    </div>
    <div class="facts">
     <p><b>2016</b><span>first edition, in Greater Vancouver</span></p>
@@ -288,11 +321,12 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
  </section>
 
  <section class="world" id="world" aria-labelledby="world-h">
+  <i class="splat" data-c="gold" data-seed="101" style="--s:clamp(120px,13vw,210px);right:-3%;bottom:6%"></i>
   <div class="wrap">
    <div class="split">
     <canvas id="world-c" role="img" aria-label="A globe covered in paintings by young artists, with lines carrying art from China, the USA and the UK to Richmond, BC. Drag to spin it."></canvas>
     <div class="body">
-     <h2 id="world-h">Young artists from around the world</h2>
+     <h2 id="world-h">Young artists from <span class="brush" data-c="sky" data-seed="13">around the world</span></h2>
      <p class="lead">Anyone aged 5 to 18 can enter online, wherever they live. Entries in 2017 came from China, the USA and Canada, and the jury now sits in four countries.</p>
      <ul class="places" aria-label="Countries named in past editions"><li class="home">Richmond, BC</li><li>Canada</li><li>USA</li><li>China</li><li>UK</li></ul>
     </div>
@@ -302,9 +336,9 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
 
  <section class="theme" id="theme" aria-labelledby="theme-h">
   <div class="wrap split">
-   <figure class="fr"><img src="art/a07.jpg" alt="A watercolour of children sitting in a circle, all holding orange ribbons tied to one ball of yarn" loading="lazy"></figure>
+   <figure class="fr paint-host"><i class="splat behind" data-c="blue" data-seed="37" style="--s:50%;right:-18%;bottom:-20%"></i><i class="splat behind" data-c="pink" data-seed="43" style="--s:22%;left:-8%;top:-7%"></i><img src="art/a07.jpg" alt="A watercolour of children sitting in a circle, all holding orange ribbons tied to one ball of yarn" loading="lazy"></figure>
    <div>
-    <h2 id="theme-h">The 2027 theme is Embrace</h2>
+    <h2 id="theme-h">The 2027 theme is <span class="brush" data-c="pink" data-seed="21">Embrace</span></h2>
     <p class="quote">“Embrace with warmth. Connect through art.”</p>
     <p class="lead">What do you hold close? It might be your family, a friend, your culture, a pet, your street or a dream about the future. Paint that, in your own way.</p>
    </div>
@@ -314,14 +348,14 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
  <section id="enter" aria-labelledby="enter-h">
   <div class="wrap">
    <div class="head">
-   <h2 id="enter-h">How to enter in four steps</h2>
+   <h2 id="enter-h">How to enter in <span class="brush" data-c="gold" data-seed="34">four steps</span></h2>
    <p class="lead">Everything happens on the CreArt website. Each artist can enter up to five artworks.</p>
    </div>
    <ol class="steps">
-    <li><h3>Make it</h3><p>Paint, draw or build an artwork on the theme Embrace. It has to be your own work.</p></li>
-    <li><h3>Photograph it</h3><p>Shoot it straight on in daylight, with the whole piece in frame and no glare.</p></li>
-    <li><h3>Fill in the form</h3><p>Upload your photos and sign the entry agreement online.</p></li>
-    <li><h3>Pay the fee</h3><p>$25 CAD per artwork, by card, Apple Pay or Google Pay.</p></li>
+    <li><i class="splat" data-c="green" data-seed="207"></i><h3>Make it</h3><p>Paint, draw or build an artwork on the theme Embrace. It has to be your own work.</p></li>
+    <li><i class="splat" data-c="red" data-seed="214"></i><h3>Photograph it</h3><p>Shoot it straight on in daylight, with the whole piece in frame and no glare.</p></li>
+    <li><i class="splat" data-c="blue" data-seed="221"></i><h3>Fill in the form</h3><p>Upload your photos and sign the entry agreement online.</p></li>
+    <li><i class="splat" data-c="gold" data-seed="228"></i><h3>Pay the fee</h3><p>$25 CAD per artwork, by card, Apple Pay or Google Pay.</p></li>
    </ol>
    <div class="note">
     <p><b>Teachers and art schools</b> can enter a whole class with one group entry and one payment, and receive a thank-you certificate.</p>
@@ -331,9 +365,10 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
  </section>
 
  <section class="theme" id="prizes" aria-labelledby="prizes-h">
+  <i class="splat" data-c="teal" data-seed="61" style="--s:clamp(140px,16vw,260px);right:-4%;top:8%;opacity:.9"></i><i class="splat" data-c="gold" data-seed="67" style="--s:70px;left:3%;bottom:10%"></i>
   <div class="wrap">
    <div class="head">
-   <h2 id="prizes-h">Two categories, four age groups</h2>
+   <h2 id="prizes-h">Two categories, <span class="brush" data-c="mint" data-seed="55">four age groups</span></h2>
    <p class="lead">Your age group is set by your date of birth. Digital Painting is open from age 10.</p>
    </div>
    <div class="groups">
@@ -359,6 +394,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
  </section>
 
  <section class="dark" id="gallery" aria-labelledby="gallery-h">
+  <i class="drips" data-c="#e1dad7" data-seed="7"></i>
   <div class="wrap gal">
    <div>
     <h2 id="gallery-h">Climb a tower of 60 past entries in 3D</h2>
@@ -374,21 +410,29 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
   </div>
  </section>
 
- <section id="more" aria-labelledby="more-h">
+ <section class="journey" id="more" aria-labelledby="more-h">
+  <i class="splat" data-c="red" data-seed="131" style="--s:clamp(120px,13vw,200px);right:-3%;top:6%;opacity:.9"></i>
   <div class="wrap">
    <div class="head">
-   <h2 id="more-h">Exhibition, album and charity auction</h2>
-   <p class="lead">The international jury judges in summer 2027. Results, the award ceremony and the exhibition follow in the fall.</p>
+   <h2 id="more-h">Art that gives <span class="brush" data-c="gold" data-seed="144">back</span></h2>
+   <p class="lead">Every entry is judged by an international jury and put on show. In 2025, 147 entries went to a charity auction for Richmond Hospital Foundation.</p>
    </div>
-   <div class="cards">
-    <article class="card"><div class="pic"><img src="art/a57.jpg" alt="" loading="lazy"></div><div class="in"><p class="when">Fall 2027</p><h3>Award ceremony and exhibition</h3><p>Every award winner is invited to the ceremony and gets an exhibition opportunity.</p></div></article>
-    <article class="card"><div class="pic"><img src="art/a63.jpg" alt="" loading="lazy"></div><div class="in"><p class="when">$85 CAD, preorder</p><h3>The artwork album</h3><p>Selected winning and honourable works, printed as a book. Pay first to reserve a copy.</p></div></article>
-    <article class="card"><div class="pic"><img src="art/a69.jpg" alt="" loading="lazy"></div><div class="in"><p class="when">After the exhibition</p><h3>Charity auction</h3><p>Winning works are auctioned by NPC Arts Foundation. All proceeds go to the Richmond Hospital Foundation.</p></div></article>
+   <div class="jbox" id="journey">
+    <svg class="route" aria-hidden="true"><path class="line"/><path class="done"/></svg>
+    <ol class="stops">
+     <li><i></i><div class="lab"><b>Painted and entered</b><span>Online, Jan 1 to Jun 15</span></div></li>
+     <li><i></i><div class="lab"><b>Judged</b><span>An international jury, summer 2027</span></div></li>
+     <li><i></i><div class="lab"><b>On show</b><span>Award ceremony and exhibition, fall 2027</span></div></li>
+     <li><i></i><div class="lab"><b>Auctioned for charity</b><span>By NPC Arts Foundation, for Richmond Hospital Foundation</span></div></li>
+    </ol>
+    <button class="jcard" type="button"><img alt=""><span class="stamps" aria-hidden="true"><em>Entered</em><em>Judged</em><em>On show</em><em>For charity</em></span></button>
    </div>
+   <p class="album"><span><b>The artwork album.</b> Selected winning works, printed as a book. $85 CAD to preorder.</span><a class="btn sec sm" href="winners.html">See the 2025 winners</a></p>
   </div>
  </section>
 
  <section class="theme" id="volunteer" aria-labelledby="vol-h">
+  <i class="splat" data-c="pink" data-seed="71" style="--s:clamp(140px,15vw,240px);left:-5%;bottom:-6%;opacity:.9"></i>
   <div class="wrap split vol">
    <div>
     <h2 id="vol-h">Student volunteers for the 2027 season</h2>
@@ -406,6 +450,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
  </section>
 
  <section class="close" aria-labelledby="close-h">
+  <i class="splat" data-c="green" data-seed="73" style="--s:clamp(160px,18vw,280px);left:-4%;top:14%"></i><i class="splat" data-c="red" data-seed="79" style="--s:clamp(120px,13vw,210px);right:-3%;top:44%"></i><i class="splat" data-c="blue" data-seed="83" style="--s:64px;left:22%;bottom:12%"></i><i class="splat" data-c="gold" data-seed="97" style="--s:90px;right:24%;top:10%"></i>
   <div class="wrap">
    <div class="hang" aria-hidden="true">
     <figure class="fr" style="--r:-2deg;width:9%"><img src="thumb/a12.jpg" alt=""></figure>
@@ -415,7 +460,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
     <figure class="fr" style="--r:-1.5deg;width:10%"><img src="thumb/a34.jpg" alt=""></figure>
     <figure class="fr" style="--r:1deg;width:7%"><img src="thumb/a71.jpg" alt=""></figure>
    </div>
-   <h2 id="close-h">Entries open January&nbsp;1,&nbsp;2027</h2>
+   <h2 id="close-h">Entries open <span class="brush" data-c="gold" data-seed="89">January&nbsp;1</span>,&nbsp;2027</h2>
    <p class="lead">Ages 5 to 18, from anywhere in the world. Entries close June 15.</p>
    <div class="acts"><a class="btn pri" href="https://www.creartcanada.com/submission-en">See the 2027 rules</a><a class="btn sec" href="gallery.html">Climb the gallery</a></div>
   </div>
@@ -437,6 +482,11 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
 import { ARTWORKS } from './js/artworks.js';
 import { mountPinWall } from './js/pinwall.js';
 import { mountGlobe } from './js/globe.js';
+import { mountJourney } from './js/journey.js';
+import { addPaintCSS, paintPage, paintBursts } from './js/paint.js';
+addPaintCSS(); paintPage(); paintBursts('.btn, .pair button');
+try { mountJourney(document.getElementById('journey'), [5, 18, 29, 40, 12, 51].map(i => ARTWORKS[i]), { onPick: a => { location.href = `gallery.html#${a.id}`; } }); }
+catch (e) { console.warn(e); }
 // the wall shows a set of strong past entries; selecting one opens it in the staircase gallery
 try {
   const wall = mountPinWall(document.getElementById('wall-c'), [17, 23, 8, 47, 33, 19, 22, 6].map(i => ARTWORKS[i]), {
