@@ -276,7 +276,7 @@ function focus(a) {
   focusOn = a; endZoom();
   goTo(x, z, yaw, wide ? -0.02 : -0.24);
   showInfo(a);
-  history.replaceState(null, '', '#' + a.id);
+  history.replaceState(null, '', location.pathname + location.search + '#' + a.id);
 }
 function endZoom() { zoomOn = null; document.body.classList.remove('zoom'); $('#cap').inert = true; }
 function leaveFocus() { focusOn = null; glide = null; jumps++; $('#veil').classList.remove('on'); endZoom(); $('#info').hidden = true; history.replaceState(null, '', location.pathname + location.search); }
@@ -306,7 +306,7 @@ function zoom(a) {
   goTo(a.x + a.nx * dist, a.z + a.nz * dist, Math.atan2(a.nx, a.nz), 0, null, 1.65);
   $('#info').hidden = true; document.body.classList.add('zoom'); $('#cap').inert = false;
   $('#cap-title').textContent = a.title; $('#cap-artist').textContent = `${a.artist} · ${detail(a)}`;
-  history.replaceState(null, '', '#' + a.id);
+  history.replaceState(null, '', location.pathname + location.search + '#' + a.id);
 }
 function unzoom() { const a = zoomOn; endZoom(); if (a) focus(a); }
 $('#zoom-btn').addEventListener('click', () => zoomOn ? unzoom() : zoom(focusOn || target()));
