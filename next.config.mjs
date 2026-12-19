@@ -42,6 +42,7 @@ const nextConfig = {
         { source: '/test', destination: '/test/index.html' },
         { source: '/test/gallery', destination: '/test/gallery.html' },
         { source: '/test/walk', destination: '/test/walk.html' },
+        { source: '/test/winners', destination: '/test/winners.html' },
       ],
     }
   },

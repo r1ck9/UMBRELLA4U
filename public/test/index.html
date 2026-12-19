@@ -85,13 +85,14 @@ h2{font-size:clamp(32px,4vw,54px);line-height:1.04;letter-spacing:-.03em;font-we
 .word{position:absolute;z-index:1;left:0;right:0;top:42%;transform:translateY(-50%);text-align:center;pointer-events:none}
 .word span{display:block;font-weight:600;font-size:clamp(64px,10.5vw,170px);line-height:.9;letter-spacing:-.05em}
 .word{display:flex;flex-direction:column-reverse;align-items:center}
-.word small{display:block;font-size:16px;font-weight:600;color:var(--accent);margin-bottom:10px;background:rgba(240,235,233,.85);padding:2px 10px;border-radius:999px}
+.word small{display:block;font-size:clamp(16px,1.3vw,20px);font-weight:600;color:var(--accent);margin-bottom:10px;background:rgba(240,235,233,.85);padding:2px 10px;border-radius:999px}
 .hero-foot{position:absolute;z-index:1;left:0;right:0;bottom:0;padding-bottom:max(4.5vh,26px)}
 .hero-foot .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap}
-h1{font-size:clamp(26px,2.6vw,38px);line-height:1.08;letter-spacing:-.03em;font-weight:600;max-width:24ch;text-wrap:balance}
-.hero-foot .acts{margin-top:18px}
-.dates{text-align:right;font-size:16px;color:var(--soft)}
-.dates b{display:block;color:var(--ink);font-size:clamp(20px,1.7vw,26px);font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(32px,3.7vw,58px);line-height:1.02;letter-spacing:-.035em;font-weight:600;max-width:22ch;text-wrap:balance}
+.hero-foot .acts{margin-top:22px}
+.hero-foot .btn{min-height:54px;padding:0 28px;font-size:17px}
+.dates{text-align:right;font-size:clamp(16px,1.2vw,19px);color:var(--soft)}
+.dates b{display:block;color:var(--ink);font-size:clamp(22px,2.2vw,34px);font-weight:600;letter-spacing:-.01em}
 .pause{position:absolute;right:var(--gut);top:20px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:rgba(250,248,247,.7);color:inherit;font:500 14px Figtree,sans-serif;cursor:pointer;z-index:2}
 [data-enter]{animation:enter 1.1s cubic-bezier(.2,.7,.2,1) both}
 .word[data-enter]{animation-delay:.15s}
@@ -101,8 +102,10 @@ h1{font-size:clamp(26px,2.6vw,38px);line-height:1.08;letter-spacing:-.03em;font-
 @keyframes enterw{from{opacity:0;transform:translateY(calc(-50% + 14px))}}
 @media(max-width:760px){
  .hero{min-height:680px}
- .ring{top:47%}.word{top:21%}
+ .ring{top:42%}.word{top:20%}
  .word span{font-size:64px}
+ .hero-foot{background:linear-gradient(rgba(234,228,226,0),#eae4e2 26%);padding-top:40px}
+ .hero-foot .btn{min-height:50px;font-size:16px}
  .dates{text-align:left}
  .hero-foot .wrap{gap:14px}
 }
@@ -114,8 +117,17 @@ h1{font-size:clamp(26px,2.6vw,38px);line-height:1.08;letter-spacing:-.03em;font-
 .wall canvas{display:block;width:100%;aspect-ratio:1.25;touch-action:pan-y}
 .wall .now{display:flex;align-items:center;gap:16px;margin-top:30px;font-size:15px;color:var(--soft)}
 .wall .now b{display:block;color:var(--ink);font-weight:600}
-.wall .now .btn{flex:none}
+.wall .now .pair{display:flex;gap:8px;flex:none}
+.wall .now small{display:block;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;margin-top:2px}
 @media(max-width:860px){.wall .split{grid-template-columns:minmax(0,1fr)}.wall canvas{order:-1}}
+/* the world: a globe of entries */
+.world{background:radial-gradient(ellipse 55% 70% at 30% 50%,#f4f0ed,var(--bg))}
+.world .split{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.world canvas{display:block;width:100%;aspect-ratio:1;max-height:calc(100svh - 140px);touch-action:pan-y;cursor:grab}
+.world .places{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+.world .places li{padding:8px 14px;border-radius:999px;background:#fbfaf7;box-shadow:inset 0 0 0 1.5px var(--line);font-size:15px;font-weight:500}
+.world .places li.home{background:var(--accent);color:#fff;box-shadow:none}
+@media(max-width:860px){.world .split{grid-template-columns:minmax(0,1fr)}.world canvas{order:-1;max-height:none}}
 .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
 .split .fr{aspect-ratio:780/642}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(48px,7vh,80px);padding-top:28px;border-top:1px solid var(--line)}
@@ -220,7 +232,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
  <div class="wrap">
   <a class="mark" href="#"><i></i>CreArt Canada</a>
   <nav class="links" id="links" aria-label="Main">
-   <a href="#about">About</a><a href="#enter">How to enter</a><a href="#prizes">Prizes</a><a href="gallery.html">Gallery</a><a href="#volunteer">Volunteer</a>
+   <a href="#about">About</a><a href="#enter">How to enter</a><a href="#prizes">Prizes</a><a href="gallery.html">Gallery</a><a href="winners.html">Winners</a><a href="#volunteer">Volunteer</a>
   </nav>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
   <a class="btn pri sm" href="https://www.creartcanada.com/submission-en">See the 2027 rules</a>
@@ -249,7 +261,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
     <div class="body">
      <h2 id="wall-h">Past entries, pressed out of 2,000 pins</h2>
      <p class="lead">Each picture on this wall was painted by a young artist in an earlier CreArt year. Move over it to push the pins, and select it to find the painting in the 3D gallery.</p>
-     <div class="now"><button class="btn sec sm" id="wall-next" type="button">Next painting</button><span aria-live="polite"><b id="wall-t">Artwork 01</b><span id="wall-a">Artist 01</span></span></div>
+     <div class="now"><span class="pair"><button class="btn sec sm" id="wall-prev" type="button" aria-label="Previous painting">Back</button><button class="btn sec sm" id="wall-next" type="button">Next painting</button></span><span aria-live="polite"><b id="wall-t">Artwork 18</b><span id="wall-a">Artist 18</span><small id="wall-n">1 of 8</small></span></div>
     </div>
     <canvas id="wall-c" role="img" aria-label="A wall of pins pressing out a painting by a young artist. Select it to open the painting in the 3D gallery."></canvas>
    </div>
@@ -271,6 +283,19 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
     <p><b>800+</b><span>artworks from 12 cities and regions in the first year</span></p>
     <p><b>4</b><span>countries on the jury: Canada, the USA, the UK and China</span></p>
     <p><b>7th</b><span>edition in 2027</span></p>
+   </div>
+  </div>
+ </section>
+
+ <section class="world" id="world" aria-labelledby="world-h">
+  <div class="wrap">
+   <div class="split">
+    <canvas id="world-c" role="img" aria-label="A globe covered in paintings by young artists, with lines carrying art from China, the USA and the UK to Richmond, BC. Drag to spin it."></canvas>
+    <div class="body">
+     <h2 id="world-h">Young artists from around the world</h2>
+     <p class="lead">Anyone aged 5 to 18 can enter online, wherever they live. Entries in 2017 came from China, the USA and Canada, and the jury now sits in four countries.</p>
+     <ul class="places" aria-label="Countries named in past editions"><li class="home">Richmond, BC</li><li>Canada</li><li>USA</li><li>China</li><li>UK</li></ul>
+    </div>
    </div>
   </div>
  </section>
@@ -343,7 +368,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
      <li>Press Space to bring a painting up close</li>
      <li>Switch to a flat grid or a room-by-room walk</li>
     </ul>
-    <div class="acts"><a class="btn pri" href="gallery.html">Climb the gallery</a></div>
+    <div class="acts"><a class="btn pri" href="gallery.html">Climb the gallery</a><a class="btn sec" href="winners.html">See the 2025 winners</a></div>
    </div>
    <a class="shot" href="gallery.html" aria-label="Open the 3D gallery"><img src="img/gallery-view.jpg" alt="A white spiral staircase with framed children's paintings along its curved wall" loading="lazy"></a>
   </div>
@@ -401,7 +426,7 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
  <div class="wrap">
   <div class="cols">
    <div><b>CreArt Canada</b><p>International visual art competition for children and youth, Greater Vancouver, since 2016. Organized by NPC Arts Foundation with R Space Art Development Foundation and the North American Youth Arts &amp; Culture Foundation.</p></div>
-   <div><b>Competition</b><ul><li><a href="https://www.creartcanada.com/submission-en">2027 rules and entry</a></li><li><a href="#prizes">Age groups and prizes</a></li><li><a href="gallery.html">3D gallery</a></li></ul></div>
+   <div><b>Competition</b><ul><li><a href="https://www.creartcanada.com/submission-en">2027 rules and entry</a></li><li><a href="#prizes">Age groups and prizes</a></li><li><a href="gallery.html">3D gallery</a></li><li><a href="winners.html">2025 winners</a></li></ul></div>
    <div><b>CreArt</b><ul><li><a href="#about">About</a></li><li><a href="#volunteer">Volunteer</a></li><li><a href="https://www.creartcanada.com/onlineauction">Charity auction</a></li></ul></div>
   </div>
   <p class="fine">Design prototype. Artwork shown is from past entries on creartcanada.com.</p>
@@ -411,14 +436,24 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
 <script type="module">
 import { ARTWORKS } from './js/artworks.js';
 import { mountPinWall } from './js/pinwall.js';
+import { mountGlobe } from './js/globe.js';
 // the wall shows a set of strong past entries; selecting one opens it in the staircase gallery
 try {
-  const wall = mountPinWall(document.getElementById('wall-c'), [0, 5, 18, 29, 40, 7, 33, 51, 12, 46].map(i => ARTWORKS[i]), {
-    onShow: a => { document.getElementById('wall-t').textContent = a.title; document.getElementById('wall-a').textContent = a.artist; },
+  const wall = mountPinWall(document.getElementById('wall-c'), [17, 23, 8, 47, 33, 19, 22, 6].map(i => ARTWORKS[i]), {
+    onShow: (a, i, n) => { document.getElementById('wall-t').textContent = a.title; document.getElementById('wall-a').textContent = a.artist; document.getElementById('wall-n').textContent = `${i + 1} of ${n}`; },
     onPick: a => { location.href = `gallery.html#${a.id}`; }
   });
   document.getElementById('wall-next').addEventListener('click', wall.next);
+  document.getElementById('wall-prev').addEventListener('click', wall.prev);
 } catch (e) { document.getElementById('wall').hidden = true; }
+// the globe: entries from many places, carried home to Richmond
+try {
+  mountGlobe(document.getElementById('world-c'), ARTWORKS, {
+    places: [{ name: 'China', lat: 35, lon: 104 }, { name: 'USA', lat: 39, lon: -98 }, { name: 'UK', lat: 54, lon: -2 }],
+    home: { name: 'Richmond, BC', lat: 49.2, lon: -123.1 },
+    onPick: a => { location.href = `gallery.html#${a.id}`; }
+  });
+} catch (e) { document.getElementById('world').hidden = true; }
 </script>
 <script type="module">
 const ART = {a07:[760,619],a29:[760,625],a68:[760,527],a47:[615,760],a69:[760,609],a18:[760,624],a63:[760,512],a34:[760,628],a71:[626,760],a12:[760,552],a57:[760,635],a19:[611,760],a62:[760,544],a48:[760,637]};

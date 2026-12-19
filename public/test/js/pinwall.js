@@ -2,7 +2,7 @@
 // and the pointer pushes a soft dome out of the wall. Runs only while the canvas is on screen.
 import * as THREE from 'three';
 
-export function mountPinWall(canvas, list, { onShow, onPick, every = 7000 } = {}) {
+export function mountPinWall(canvas, list, { onShow, onPick, every = 4800 } = {}) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -12,7 +12,7 @@ export function mountPinWall(canvas, list, { onShow, onPick, every = 7000 } = {}
   const key = new THREE.DirectionalLight('#fff4e8', 2.6); key.position.set(-6, 5, 5); scene.add(key);
   const rim = new THREE.DirectionalLight('#e8f0ff', .6); rim.position.set(5, -2, 3); scene.add(rim);
 
-  const COLS = 52, ROWS = 40, S = .1, N = COLS * ROWS, BW = COLS * S, BH = ROWS * S;
+  const COLS = 64, ROWS = 48, S = .1, N = COLS * ROWS, BW = COLS * S, BH = ROWS * S;
   const board = new THREE.Group(); scene.add(board);
   const back = new THREE.Mesh(new THREE.BoxGeometry(BW + .3, BH + .3, .12), new THREE.MeshStandardMaterial({ color: '#2b2622', roughness: .8 }));
   back.position.z = -.06; board.add(back);
@@ -23,7 +23,7 @@ export function mountPinWall(canvas, list, { onShow, onPick, every = 7000 } = {}
 
   const from = new Float32Array(N), to = new Float32Array(N), cur = new Float32Array(N), push = new Float32Array(N);
   const cFrom = new Float32Array(N * 3).fill(.84), cTo = new Float32Array(N * 3).fill(.84);
-  const col = new THREE.Color(), m = new THREE.Matrix4();
+  const col = new THREE.Color(), m = new THREE.Matrix4(), hsl = {};
   for (let i = 0; i < N; i++) { pins.setColorAt(i, col.setRGB(.84, .81, .78)); from[i] = to[i] = .04; }
 
   const cv = document.createElement('canvas'); cv.width = COLS; cv.height = ROWS;
@@ -36,6 +36,7 @@ export function mountPinWall(canvas, list, { onShow, onPick, every = 7000 } = {}
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
       const k = (y * COLS + x) * 4, i = (ROWS - 1 - y) * COLS + x;
       col.setRGB(d[k] / 255, d[k + 1] / 255, d[k + 2] / 255, THREE.SRGBColorSpace);
+      col.getHSL(hsl); col.setHSL(hsl.h, Math.min(1, hsl.s * 1.18), hsl.l);
       c[i * 3] = col.r; c[i * 3 + 1] = col.g; c[i * 3 + 2] = col.b;
       h[i] = .06 + (1 - (.3 * d[k] + .59 * d[k + 1] + .11 * d[k + 2]) / 255) * .42;
     }
@@ -51,7 +52,7 @@ export function mountPinWall(canvas, list, { onShow, onPick, every = 7000 } = {}
     idx = next;
     for (let i = 0; i < N; i++) { from[i] = cur[i]; to[i] = s.h[i]; }
     cFrom.set(cTo); cTo.set(s.c); T = 0;
-    onShow?.(list[idx]); schedule();
+    onShow?.(list[idx], idx, list.length); schedule();
   }
 
   // pointer
@@ -103,5 +104,5 @@ export function mountPinWall(canvas, list, { onShow, onPick, every = 7000 } = {}
     else { renderer.setAnimationLoop(null); clearTimeout(timer); }
   }, { rootMargin: '120px' }).observe(canvas);
 
-  return { next: () => show(idx + 1) };
+  return { next: () => show(idx + 1), prev: () => show(idx - 1) };
 }

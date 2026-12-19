@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-type="service">
+<head>
+<meta charset="utf-8">
+<base href="/test/">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Award winners 2025 · CreArt Canada</title>
+<meta name="description" content="The Gold, Silver and Bronze winners of the 2025 CreArt Canada competition, hung like an exhibition: a Gold room, a Silver hall and a Bronze salon.">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#1d2621">
+<meta property="og:title" content="CreArt Canada · 2025 award winners">
+<meta property="og:description" content="Gold, Silver and Bronze winners of the 2025 competition, ages 5 to 18.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22none%22 stroke=%22%232b2622%22 stroke-width=%223.5%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224.5%22 fill=%22%230f7d45%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ebe5e3;--ink:#2b2622;--soft:#5f5751;--accent:#0f7d45;--line:rgba(43,38,34,.16);--gut:max(20px,4vw);--wrap:1320px;
+ --gold:#c9a24a;--gold-hi:#ecd28a;--silver:#a9aaa6;--bronze:#a8693d;
+ --room-gold:#1d2621;--room-silver:#e8e5e1;--room-bronze:#d8cfc4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:16px;top:-60px;z-index:60;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+
+/* top bar: the floor plan of the show */
+.bar{position:fixed;inset:0 0 auto;z-index:40;height:64px;display:flex;align-items:center;gap:24px;padding:0 var(--gut);color:#efe9e4;transition:background-color .3s,color .3s,box-shadow .3s}
+.bar.lit{background:rgba(235,229,227,.92);color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap;min-height:44px}
+.mark i{width:20px;height:20px;border-radius:50%;border:2.5px solid currentColor;position:relative;display:block}
+.mark i::after{content:"";position:absolute;left:4.5px;top:4.5px;width:6px;height:6px;border-radius:50%;background:#7fd3a6}
+.bar.lit .mark i::after{background:var(--accent)}
+.rooms{display:flex;gap:4px;margin-left:auto}
+.rooms a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;transition:background-color .2s}
+.rooms a:hover{background:rgba(127,127,127,.16)}
+.rooms a i{width:10px;height:10px;border-radius:50%}
+.rooms .g i{background:var(--gold)}.rooms .s i{background:var(--silver)}.rooms .b i{background:var(--bronze)}
+.rooms small{font-size:13px;opacity:.7;font-variant-numeric:tabular-nums}
+.bar .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:860px){.rooms small,.bar .btn{display:none}.rooms a{padding:0 10px}}
+@media(max-width:520px){.rooms a span{display:none}.rooms a{padding:0 12px}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:500 16px/1 Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;color:inherit;background:none;box-shadow:inset 0 0 0 1.5px currentColor;transition:transform .18s cubic-bezier(.2,.7,.2,1),background-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.pri{background:var(--ink);color:#f6f2f0;box-shadow:none}
+
+/* a framed work: thin black frame, white mat, shadow on the wall */
+.work{all:unset;display:block;cursor:pointer;position:relative}
+.work .fr{display:block;background:#faf9f6;padding:var(--mat,7%);box-shadow:0 0 0 var(--fw,5px) #141210,0 22px 36px -18px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.2);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.work .fr span{display:block;overflow:hidden}
+.work img{width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.work:hover .fr,.work:focus-visible .fr{transform:translateY(-2px);box-shadow:0 0 0 var(--fw,5px) #141210,0 30px 44px -18px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.2)}
+.work:hover img{transform:scale(1.025)}
+.work:focus-visible{outline:none}
+.work:focus-visible .fr{outline:3px solid var(--accent);outline-offset:10px}
+
+/* the museum wall label */
+.label{font-size:13.5px;line-height:1.4;color:var(--soft)}
+.label b{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.label b i{width:9px;height:9px;border-radius:50%;flex:none}
+.label .yr{font-variant-numeric:tabular-nums}
+.label em{display:block;font-style:normal;margin-top:4px;color:var(--ink);font-weight:500}
+
+/* ---------- Gold room ---------- */
+.gold-room{position:relative;min-height:100svh;padding:118px 0 56px;background:radial-gradient(ellipse 70% 50% at 50% 0,#2a3830,var(--room-gold) 70%);color:#efe9e4;display:flex;flex-direction:column}
+.gold-room .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+.gold-room .k{font-size:15px;font-weight:600;color:var(--gold-hi);display:flex;align-items:center;gap:10px}
+.gold-room .k::before{content:"";width:28px;height:1.5px;background:currentColor}
+.gold-room h1{margin-top:14px;font-size:clamp(40px,5.4vw,84px);line-height:.98;letter-spacing:-.045em;font-weight:600;max-width:14ch}
+.gold-room .lead{font-size:clamp(17px,1.3vw,20px);color:#c4bcb5;max-width:44ch;justify-self:end}
+.years{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.years a,.years span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;font-size:14.5px;font-weight:500;text-decoration:none;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1.5px rgba(239,233,228,.28);transition:background-color .2s}
+.years span{background:#efe9e4;color:var(--room-gold);box-shadow:none}
+.years a:hover{background:rgba(239,233,228,.1)}
+.gold-wall{flex:1;display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,3.6vw,64px);margin:clamp(36px,6vh,72px) auto 0;padding:0 var(--gut);width:100%;max-width:var(--wrap)}
+.gold-wall figure{margin:0;display:flex;flex-direction:column;align-items:center;position:relative;flex:0 1 auto}
+/* a brass picture light above each work, and its pool of light on the wall */
+.gold-wall figure::before{content:"";position:absolute;left:50%;top:-34px;width:56%;height:7px;transform:translateX(-50%);border-radius:4px;background:linear-gradient(#e9d08a,#9c7a33);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.gold-wall figure::after{content:"";position:absolute;left:-18%;right:-18%;top:-30px;height:120%;background:radial-gradient(ellipse 50% 60% at 50% 0,rgba(255,236,190,.22),transparent 70%);pointer-events:none;z-index:0}
+.gold-wall .work{z-index:1;width:var(--w)}
+.gold-wall .work .fr{--fw:6px;box-shadow:0 0 0 6px #0d0c0b,0 0 0 8px #6b5524,0 34px 50px -22px rgba(0,0,0,.85)}
+.plaque{z-index:1;margin-top:28px;padding:10px 16px 11px;min-width:150px;text-align:center;border-radius:3px;background:linear-gradient(160deg,#f1dc9c,#c9a24a 45%,#a4802f);color:#2a2112;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 12px -6px rgba(0,0,0,.6)}
+.plaque b{display:block;font-size:12.5px;letter-spacing:.14em;font-weight:700;text-transform:uppercase}
+.plaque span{display:block;font-size:13.5px;font-weight:500;margin-top:2px}
+@media(max-width:860px){
+ .gold-room .intro{grid-template-columns:minmax(0,1fr)}
+ .gold-room .lead{justify-self:start}
+ .gold-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 18px;align-items:center}
+ .gold-wall .work{width:100%!important}
+ .plaque{min-width:0;width:100%}
+}
+
+/* ---------- section heads ---------- */
+.room{padding:clamp(80px,12vh,128px) 0}
+.room .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 64px;align-items:end}
+.room .k{font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px}
+.room .k i{width:11px;height:11px;border-radius:50%}
+.room h2{margin-top:12px;font-size:clamp(34px,4.2vw,60px);line-height:1;letter-spacing:-.04em;font-weight:600;max-width:15ch}
+.room .lead{color:var(--soft);max-width:44ch;justify-self:end;font-size:clamp(16px,1.2vw,19px)}
+.ages{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px}
+.ages button{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:500;box-shadow:inset 0 0 0 1.5px var(--line);transition:background-color .2s,color .2s}
+.ages button:hover{background:rgba(43,38,34,.06)}
+.ages button[aria-pressed="true"]{background:var(--ink);color:#f6f2f0;box-shadow:none}
+.ages button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:860px){.room .head{grid-template-columns:minmax(0,1fr)}.room .lead{justify-self:start}}
+
+/* ---------- Silver hall: every work hung on one centre line ---------- */
+.silver{background:linear-gradient(var(--room-silver) 0 86%,#d9d4ce 86%)}
+.silver .k i{background:var(--silver)}
+.line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:64px clamp(24px,3vw,48px);margin-top:clamp(48px,7vh,80px)}
+.line figure{margin:0;display:flex;gap:18px;align-items:flex-end}
+.line .work{width:var(--w)}
+.line .label{width:150px;flex:none;padding-bottom:4px}
+.line .label b{letter-spacing:.02em;white-space:nowrap}
+.line .label b i{background:var(--silver)}
+.line figure[hidden]{display:none}
+@media(max-width:1100px){.line{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.line{grid-template-columns:minmax(0,1fr);gap:48px}.line figure{flex-direction:column;align-items:flex-start}.line .work{width:min(var(--w),88vw)}.line .label{width:auto}}
+
+/* ---------- Bronze salon: hung close, edge to edge, floor to ceiling ---------- */
+.bronze{background:var(--room-bronze)}
+.bronze .k i{background:var(--bronze)}
+.salon{display:flex;flex-wrap:wrap;gap:22px;margin-top:clamp(44px,6vh,72px)}
+.salon::after{content:"";flex:10 0 0}
+.salon .work{flex:var(--a) 1 calc(var(--a) * var(--rh,190px));aspect-ratio:var(--a)}
+.salon .work .fr{--mat:6%;--fw:4px;height:100%}
+.salon .work .fr span{height:100%}
+.salon .work img{height:100%;object-fit:cover}
+.salon .work[hidden]{display:none}
+.salon .tag{position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:rgba(250,249,246,.94);font-size:12px;font-weight:600;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+.salon .tag i{width:7px;height:7px;border-radius:50%;background:var(--bronze)}
+.salon .work:hover .tag,.salon .work:focus-visible .tag{opacity:1;transform:none}
+@media(max-width:700px){.salon{gap:12px}.salon .work{--rh:120px}}
+@media(pointer:coarse){.salon .tag{opacity:1;transform:none}}
+
+/* ---------- closing ---------- */
+.after{padding:clamp(80px,12vh,120px) 0;text-align:center}
+.after h2{font-size:clamp(34px,4.6vw,64px);line-height:1;letter-spacing:-.04em;font-weight:600;max-width:18ch;margin:0 auto}
+.after p{color:var(--soft);max-width:48ch;margin:16px auto 0}
+.after .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+footer{padding:28px var(--gut);font-size:13.5px;color:var(--soft);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* ---------- the viewing room ---------- */
+.view{position:fixed;inset:0;z-index:70;display:grid;grid-template-columns:minmax(0,1fr) 320px;background:radial-gradient(ellipse 50% 60% at 40% 42%,#3a332e,#151210 75%);color:#efe9e4;opacity:0;pointer-events:none;transition:opacity .3s}
+.view.on{opacity:1;pointer-events:auto}
+.view .stagearea{display:grid;place-items:center;padding:72px 32px 40px;min-height:0}
+.view .fr{background:#faf9f6;padding:clamp(14px,1.8vw,26px);box-shadow:0 0 0 6px #0d0c0b,0 50px 90px -30px rgba(0,0,0,.9);transform:scale(.94);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.view.on .fr{transform:none}
+.view img{max-height:calc(100svh - 200px);max-width:min(100%,1100px);width:auto;margin:0 auto}
+.view aside{align-self:center;padding:0 32px 0 8px}
+.view .label{color:#bfb6ae;font-size:15px}
+.view .label b{color:#efe9e4;font-size:16px}
+.view .label em{color:#efe9e4;font-size:17px}
+.view .label p{margin-top:14px}
+.view .nav{display:flex;align-items:center;gap:10px;margin-top:28px}
+.view .nav button,.view .x{all:unset;cursor:pointer;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(239,233,228,.1);transition:background-color .2s,transform .15s}
+.view .nav button:hover,.view .x:hover{background:rgba(239,233,228,.2)}
+.view .nav button:active,.view .x:active{transform:scale(.95)}
+.view .nav button:focus-visible,.view .x:focus-visible{outline:3px solid #7fd3a6}
+.view .nav svg,.view .x svg{width:20px;height:20px}
+.view .count{font-size:14px;color:#a99f98;font-variant-numeric:tabular-nums}
+.view .x{position:absolute;top:16px;right:16px}
+@media(max-width:860px){.view{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.view aside{padding:0 24px 28px}.view img{max-height:calc(100svh - 300px)}.view .stagearea{padding:64px 16px 16px}}
+
+[data-enter]{animation:enter .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}}
+.gold-wall figure[data-enter]:nth-child(2){animation-delay:.1s}.gold-wall figure[data-enter]:nth-child(3){animation-delay:.2s}.gold-wall figure[data-enter]:nth-child(4){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the artworks</a>
+<header class="bar" id="bar">
+ <a class="mark" href="index.html"><i></i>CreArt Canada</a>
+ <nav class="rooms" aria-label="Rooms">
+  <a class="g" href="#gold" aria-label="Gold room"><i></i><span>Gold</span> <small id="n-gold"></small></a>
+  <a class="s" href="#silver" aria-label="Silver hall"><i></i><span>Silver</span> <small id="n-silver"></small></a>
+  <a class="b" href="#bronze" aria-label="Bronze salon"><i></i><span>Bronze</span> <small id="n-bronze"></small></a>
+ </nav>
+ <a class="btn" href="gallery.html">Climb the gallery</a>
+</header>
+
+<main id="main">
+ <section class="gold-room" id="gold" aria-labelledby="gold-h">
+  <div class="wrap">
+   <div class="intro" data-enter>
+    <div>
+     <p class="k">The 2025 winners · Gold room</p>
+     <h1 id="gold-h">Award-winning artworks, 2025</h1>
+    </div>
+    <div>
+     <p class="lead">The international jury gave four Gold awards in Traditional Art, one in each age group. Silver and Bronze hang in the rooms below.</p>
+     <div class="years" aria-label="Edition">
+      <span aria-current="page">2025</span>
+      <a href="https://www.creartcanada.com/2023-painting-categories">2023</a>
+      <a href="https://www.creartcanada.com/2021-painting-categories">2021</a>
+      <a href="https://www.creartcanada.com/2019-painting-categories">2019</a>
+      <a href="https://www.creartcanada.com/gallery-en">2016 to 2017</a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="gold-wall" id="gold-wall"></div>
+ </section>
+
+ <section class="room silver" id="silver" aria-labelledby="silver-h">
+  <div class="wrap">
+   <div class="head">
+    <div><p class="k"><i></i>Silver hall</p><h2 id="silver-h">Twelve Silver awards</h2></div>
+    <p class="lead">Hung the way galleries do it: every work centred on one line at eye height, whatever its size, with its label beside it.</p>
+   </div>
+   <div class="ages" role="group" aria-label="Show Silver awards for" data-room="silver"></div>
+   <div class="line" id="silver-line"></div>
+  </div>
+ </section>
+
+ <section class="room bronze" id="bronze" aria-labelledby="bronze-h">
+  <div class="wrap">
+   <div class="head">
+    <div><p class="k"><i></i>Bronze salon</p><h2 id="bronze-h">Twenty-four Bronze awards</h2></div>
+    <p class="lead">A salon hang, close and floor to ceiling, like an annual summer exhibition. Select any work to see it on its own.</p>
+   </div>
+   <div class="ages" role="group" aria-label="Show Bronze awards for" data-room="bronze"></div>
+   <div class="salon" id="salon"></div>
+  </div>
+ </section>
+
+ <section class="after" aria-labelledby="after-h">
+  <div class="wrap">
+   <h2 id="after-h">Your work could hang here in fall 2027</h2>
+   <p>Entries for the 2027 theme, Embrace, open January 1. Every entrant gets a certificate, and winners are shown at the fall exhibition.</p>
+   <div class="acts"><a class="btn pri" href="https://www.creartcanada.com/submission-en">See the 2027 rules</a><a class="btn" href="gallery.html">Climb the gallery</a></div>
+  </div>
+ </section>
+</main>
+<footer><span>Artworks: 2025 CreArt Canada winners, Traditional Art, from creartcanada.com. Artist names are on the official list.</span><a href="https://www.creartcanada.com/2025-tra">Official 2025 list</a></footer>
+
+<div class="view" id="view" role="dialog" aria-modal="true" aria-label="Viewing room" hidden>
+ <button class="x" type="button" id="v-x" aria-label="Close the viewing room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ <div class="stagearea"><div class="fr"><img id="v-img" alt=""></div></div>
+ <aside>
+  <div class="label" id="v-label"></div>
+  <div class="nav"><button type="button" id="v-prev" aria-label="Previous work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="v-next" aria-label="Next work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="count" id="v-count"></span></div>
+ </aside>
+</div>
+<script type="module" src="js/winners.js"></script>
+</body>
+</html>
