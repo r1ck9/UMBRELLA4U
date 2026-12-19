@@ -396,7 +396,7 @@ map.addEventListener('click', e => {
 
 /* ---------- loop ---------- */
 const resize = () => { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < 700 ? 72 : 62; camera.updateProjectionMatrix(); sizeMap(); };
-addEventListener('resize', resize); resize();
+let refit; addEventListener('resize', () => { resize(); clearTimeout(refit); refit = setTimeout(() => { if (zoomOn) zoom(zoomOn); else if (focusOn) focus(focusOn); }, 250); }); resize();
 let last = performance.now(), lastRoom = null;
 renderer.setAnimationLoop(() => {
   const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;

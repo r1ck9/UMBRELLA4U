@@ -34,10 +34,10 @@ a{color:inherit}
 .chip:active{transform:translateY(0) scale(.97)}
 .chip svg{width:18px;height:18px;flex:none}
 .chip.dark{background:var(--ink);color:#f6f2f0}
-.title{margin:0 auto;text-align:center;line-height:1.15;background:var(--panel);padding:8px 18px;border-radius:14px;box-shadow:var(--shadow)}
+.title{position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);text-align:center;white-space:nowrap;line-height:1.15;background:var(--panel);padding:8px 18px;border-radius:14px;box-shadow:var(--shadow)}
 .title h1{margin:0;font-size:15px;font-weight:600}
 .title p{margin:0;font-size:13px;color:var(--soft)}
-.right{display:flex;gap:8px}
+.right{display:flex;gap:8px;margin-left:auto}
 kbd{font:600 11px Figtree,sans-serif;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--soft)}
 
 /* minimap */
@@ -89,7 +89,7 @@ kbd{font:600 11px Figtree,sans-serif;border:1px solid var(--line);border-radius:
 #info-meta i{color:var(--soft);font-style:normal;opacity:.75}
 .steps{display:flex;align-items:center;gap:8px;margin-top:16px}
 .steps .chip{box-shadow:none;background:rgba(43,38,34,.07)}
-#info-count{margin-left:auto;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+#info-count{margin-left:auto;white-space:nowrap;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 .ph{margin:14px 0 0;font-size:12.5px;color:var(--soft)}
 
 /* list view */
@@ -139,6 +139,7 @@ body.zoom .top,body.zoom .mapbox,body.zoom .pad .up,body.zoom .pad .dn,body.zoom
 body.zoom .pad{opacity:0;pointer-events:none}
 .toast{position:fixed;left:50%;top:84px;z-index:15;transform:translate(-50%,-6px);margin:0;background:var(--ink);color:#f6f2f0;padding:10px 16px;border-radius:999px;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+@media (pointer:coarse){kbd{display:none!important}}
 #veil{position:fixed;inset:0;z-index:20;background:#f4f1ef;opacity:0;pointer-events:none;transition:opacity .25s}
 #veil.on{opacity:1}
 body:not(.live) .top,body:not(.live) .pad,body:not(.live) .mapbox{opacity:0}
