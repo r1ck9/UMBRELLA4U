@@ -14,6 +14,7 @@
 <meta property="og:title" content="CreArt Canada 2027">
 <meta property="og:description" content="International art competition for ages 5 to 18. Theme: Embrace. Entries January 1 to June 15, 2027.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22none%22 stroke=%22%232b2622%22 stroke-width=%223.5%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224.5%22 fill=%22%230f7d45%22/%3E%3C/svg%3E">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -107,6 +108,14 @@ h1{font-size:clamp(26px,2.6vw,38px);line-height:1.08;letter-spacing:-.03em;font-
 }
 
 /* about */
+/* the pin wall, right under the hero */
+.wall{background:radial-gradient(ellipse 60% 70% at 70% 50%,#f3efec,var(--bg))}
+.wall .split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.wall canvas{display:block;width:100%;aspect-ratio:1.25;touch-action:pan-y}
+.wall .now{display:flex;align-items:center;gap:16px;margin-top:30px;font-size:15px;color:var(--soft)}
+.wall .now b{display:block;color:var(--ink);font-weight:600}
+.wall .now .btn{flex:none}
+@media(max-width:860px){.wall .split{grid-template-columns:minmax(0,1fr)}.wall canvas{order:-1}}
 .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
 .split .fr{aspect-ratio:780/642}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(48px,7vh,80px);padding-top:28px;border-top:1px solid var(--line)}
@@ -230,6 +239,19 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
      <div class="acts"><a class="btn pri" href="https://www.creartcanada.com/submission-en">See the 2027 rules</a><a class="btn sec" href="gallery.html">Climb the gallery</a></div>
     </div>
     <p class="dates"><b>Jan 1 – Jun 15, 2027</b>online entries, $25 per artwork</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="wall" id="wall" aria-labelledby="wall-h">
+  <div class="wrap">
+   <div class="split">
+    <div class="body">
+     <h2 id="wall-h">Past entries, pressed out of 2,000 pins</h2>
+     <p class="lead">Each picture on this wall was painted by a young artist in an earlier CreArt year. Move over it to push the pins, and select it to find the painting in the 3D gallery.</p>
+     <div class="now"><button class="btn sec sm" id="wall-next" type="button">Next painting</button><span aria-live="polite"><b id="wall-t">Artwork 01</b><span id="wall-a">Artist 01</span></span></div>
+    </div>
+    <canvas id="wall-c" role="img" aria-label="A wall of pins pressing out a painting by a young artist. Select it to open the painting in the 3D gallery."></canvas>
    </div>
   </div>
  </section>
@@ -386,6 +408,18 @@ footer .fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,
  </div>
 </footer>
 
+<script type="module">
+import { ARTWORKS } from './js/artworks.js';
+import { mountPinWall } from './js/pinwall.js';
+// the wall shows a set of strong past entries; selecting one opens it in the staircase gallery
+try {
+  const wall = mountPinWall(document.getElementById('wall-c'), [0, 5, 18, 29, 40, 7, 33, 51, 12, 46].map(i => ARTWORKS[i]), {
+    onShow: a => { document.getElementById('wall-t').textContent = a.title; document.getElementById('wall-a').textContent = a.artist; },
+    onPick: a => { location.href = `gallery.html#${a.id}`; }
+  });
+  document.getElementById('wall-next').addEventListener('click', wall.next);
+} catch (e) { document.getElementById('wall').hidden = true; }
+</script>
 <script type="module">
 const ART = {a07:[760,619],a29:[760,625],a68:[760,527],a47:[615,760],a69:[760,609],a18:[760,624],a63:[760,512],a34:[760,628],a71:[626,760],a12:[760,552],a57:[760,635],a19:[611,760],a62:[760,544],a48:[760,637]};
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
