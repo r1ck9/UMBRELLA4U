@@ -146,6 +146,10 @@ for (let r = 0; r < ROOMS; r++) { // room numbers over each doorway, both sides
 
 /* artworks */
 const loader = new THREE.TextureLoader();
+// paintings load in walking order, a few at a time; one you ask for jumps the queue
+const queue = []; let busy = 0;
+function pump() { while (busy < 6 && queue.length) { const a = queue.shift(); busy++; a.load(() => { busy--; pump(); }); } }
+function want(a) { const i = queue.indexOf(a); if (i > 0) { queue.splice(i, 1); queue.unshift(a); } }
 const clickables = [];
 let loaded = 0;
 const total = items.length;
@@ -182,11 +186,13 @@ items.forEach(a => {
   scene.add(grp);
   art.userData.item = a; mt.userData.item = a; clickables.push(art, mt);
   a.mesh = art; a.size = [w, h];
-  loader.load(`art/${a.id}.jpg`, t => {
+  a.load = done => loader.load(`art/${a.id}.jpg`, t => {
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    artMat.map = t; artMat.color.set('#ffffff'); artMat.needsUpdate = true; loaded++; progress();
-  }, undefined, () => { loaded++; progress(); });
+    artMat.map = t; artMat.color.set('#ffffff'); artMat.needsUpdate = true; loaded++; progress(); done();
+  }, undefined, () => { loaded++; progress(); done(); });
+  queue.push(a);
 });
+pump();
 
 /* ---------- the visitor ---------- */
 const me = { x: 1.6, z: 0.9, yaw: -Math.PI / 2 + 0.1, pitch: 0.02, y: EYE };
@@ -276,7 +282,7 @@ function focus(a) {
   const side = wide ? Math.min(0.75, dist * .26) : 0;   // keep the painting clear of the info card
   const x = a.x + a.nx * dist + a.nz * side, z = a.z + a.nz * dist - a.nx * side;
   const yaw = Math.atan2(a.nx, a.nz);   // camera looks along -normal
-  focusOn = a; endZoom();
+  want(a); focusOn = a; endZoom();
   goTo(x, z, yaw, wide ? -0.02 : -0.24);
   showInfo(a);
   history.replaceState(null, '', location.pathname + location.search + '#' + a.id);
@@ -305,7 +311,7 @@ function zoom(a) {
   const [w, h] = a.size, F = 2 * (0.09 + 0.045);
   const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const dist = Math.max((h + F) / 2 / (tan * 0.8), (w + F) / 2 / (tan * camera.aspect * 0.8)) + 0.05;
-  zoomOn = a; focusOn = a;
+  want(a); zoomOn = a; focusOn = a;
   goTo(a.x + a.nx * dist, a.z + a.nz * dist, Math.atan2(a.nx, a.nz), 0, null, 1.65);
   $('#info').hidden = true; document.body.classList.add('zoom'); $('#cap').inert = false;
   $('#cap-title').textContent = a.title; $('#cap-artist').textContent = `${a.artist} · ${detail(a)}`;
