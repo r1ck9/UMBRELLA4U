@@ -35,7 +35,7 @@ const PAGE = `<!doctype html>
 
 // The Umbrella4U org pages stay up while Haven itself is closed. These are the
 // rewrites from next.config.mjs that land on the static .html pages.
-const OPEN = ['/', '/umbrella4u', '/about', '/team', '/about-us', '/handbook', '/contact', '/contact-us', '/test', '/test/gallery'];
+const OPEN = ['/', '/umbrella4u', '/about', '/team', '/about-us', '/handbook', '/contact', '/contact-us', '/test', '/test/gallery', '/test/walk'];
 
 export function middleware(request) {
   if (!CLOSED) return NextResponse.next();

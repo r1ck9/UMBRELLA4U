@@ -41,6 +41,7 @@ const nextConfig = {
         // CreArt Canada redesign prototype (static files in public/test)
         { source: '/test', destination: '/test/index.html' },
         { source: '/test/gallery', destination: '/test/gallery.html' },
+        { source: '/test/walk', destination: '/test/walk.html' },
       ],
     }
   },

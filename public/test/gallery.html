@@ -44,7 +44,7 @@ kbd{font:600 11px Figtree,sans-serif;border:1px solid var(--line);border-radius:
 .mapbox{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:10;background:var(--panel);border-radius:14px;padding:10px 12px 8px;box-shadow:var(--shadow);width:min(420px,calc(100vw - 32px))}
 .mapbox p{margin:0 0 6px;font-size:12.5px;color:var(--soft);display:flex;justify-content:space-between}
 .mapbox b{color:var(--ink);font-weight:600}
-#map{display:block;width:100%;height:56px;cursor:crosshair}
+#map{display:block;width:100%;height:84px;cursor:pointer}
 
 /* pad */
 .pad{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:10;display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(2,58px);gap:6px}
@@ -122,10 +122,10 @@ kbd{font:600 11px Figtree,sans-serif;border:1px solid var(--line);border-radius:
 #intro-go:disabled{opacity:.45;cursor:progress}
 /* mode switch */
 .seg{display:inline-flex;background:var(--panel);border-radius:999px;box-shadow:var(--shadow);padding:4px;gap:2px}
-.seg button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-weight:500;font-size:14.5px;transition:background-color .2s,color .2s}
-.seg button svg{width:17px;height:17px}
+.seg button,.seg a{text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;font-weight:500;font-size:14.5px;transition:background-color .2s,color .2s}
+.seg button svg,.seg a svg{width:17px;height:17px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#f6f2f0}
-.seg button[aria-pressed="false"]:hover{background:rgba(43,38,34,.08)}
+.seg button[aria-pressed="false"]:hover,.seg a:hover{background:rgba(43,38,34,.08)}
 .pad .zm{grid-column:3;grid-row:1}
 /* zoom */
 .cap{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:12;transform:translate(-50%,20px);display:flex;align-items:center;gap:6px;background:var(--panel);border-radius:18px;padding:6px 6px 6px 6px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100vw - 24px)}
@@ -150,7 +150,7 @@ body:not(.live) .top,body:not(.live) .pad,body:not(.live) .mapbox{opacity:0}
  .title{display:none}
  .chip .lbl,.seg .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .chip kbd.lbl{display:none}
- .seg button{padding:0 11px;min-height:36px}
+ .seg button,.seg a{padding:0 11px;min-height:36px}
  .cap{left:12px;right:12px;transform:none;flex-wrap:wrap}
  body.zoom .cap{transform:none}
  .cap p{flex:1}
@@ -159,7 +159,7 @@ body:not(.live) .top,body:not(.live) .pad,body:not(.live) .mapbox{opacity:0}
  .top{justify-content:space-between}
  .mapbox{left:12px;right:12px;width:auto;bottom:auto;top:calc(max(12px,env(safe-area-inset-top)) + 54px);padding:6px 10px 4px}
  .mapbox p{display:none}
- #map{height:40px}
+ #map{height:52px}
  .pad{left:50%;right:auto;transform:translateX(-50%);grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px)}
  #search{left:0;right:0;top:auto;bottom:0;width:auto;height:72%;border-radius:20px 20px 0 0}
  #info{left:0;right:0;top:auto;bottom:0;width:auto;max-height:46%;border-radius:20px 20px 0 0}
@@ -174,7 +174,7 @@ body:not(.live) .top,body:not(.live) .pad,body:not(.live) .mapbox{opacity:0}
 </head>
 <body>
 <a class="skip" href="#open-list">Skip to the list of artworks</a>
-<canvas id="view" aria-label="3D gallery. Use the arrow buttons to walk, drag to look around, and select a painting to see its details."></canvas>
+<canvas id="view" aria-label="3D gallery, a spiral staircase. Use the up and down buttons to climb, drag to look around, and select a painting to see its details."></canvas>
 <div id="veil"></div>
 
 <div class="top">
@@ -183,32 +183,33 @@ body:not(.live) .top,body:not(.live) .pad,body:not(.live) .mapbox{opacity:0}
  <div class="right">
   <button class="chip" id="open-search" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="lbl">Search</span> <kbd class="lbl">/</kbd></button>
   <div class="seg" role="group" aria-label="View">
-   <button id="mode-3d" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span class="lbl">3D walk</span></button>
+   <button id="mode-3d" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4h4v-4h4V8h4"/><path d="M4 20V9.5A5.5 5.5 0 0 1 9.5 4H20"/></svg><span class="lbl">Staircase</span></button>
+   <a href="walk.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span class="lbl">3D walk</span></a>
    <button id="open-list" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span class="lbl">Grid</span></button>
   </div>
   <button class="chip dark" id="tour" type="button"><span class="lbl">Next artwork</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
  </div>
 </div>
 
-<div class="mapbox"><p><span>Map: select a spot to go there</span><b id="where2"></b></p><canvas id="map" aria-label="Map of the gallery, five rooms from left to right"></canvas></div>
+<div class="mapbox"><p><span>Levels: select a painting to go there</span><b id="where2"></b></p><canvas id="map" aria-label="Map of the five levels, twelve paintings each"></canvas></div>
 
 <div class="pad" role="group" aria-label="Walk">
  <button class="zm" id="zoom-btn" type="button" aria-label="Zoom in on the painting ahead (Space)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8v6M8 11h6"/></svg></button>
- <button class="up" type="button" data-move="fwd" aria-label="Walk forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
- <button class="lt" type="button" data-move="left" aria-label="Turn left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-2"/></svg></button>
- <button class="dn" type="button" data-move="back" aria-label="Step back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button>
- <button class="rt" type="button" data-move="right" aria-label="Turn right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h2"/></svg></button>
+ <button class="up" type="button" data-move="fwd" aria-label="Climb up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+ <button class="lt" type="button" data-move="left" aria-label="Look left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-2"/></svg></button>
+ <button class="dn" type="button" data-move="back" aria-label="Go down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button>
+ <button class="rt" type="button" data-move="right" aria-label="Look right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h2"/></svg></button>
 </div>
 
 <section class="sheet" id="search" hidden aria-labelledby="search-h">
  <header><h2 id="search-h">Find an artwork</h2><button class="x" id="search-close" type="button" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
- <div class="field"><label for="q">Artist, title, room or number</label><input id="q" type="search" autocomplete="off" spellcheck="false"></div>
+ <div class="field"><label for="q">Artist, title, level or number</label><input id="q" type="search" autocomplete="off" spellcheck="false"></div>
  <p id="count" aria-live="polite"></p>
  <ul id="results"></ul>
 </section>
 
 <section class="sheet" id="info" hidden aria-labelledby="info-title" aria-live="polite">
- <header><h2 style="font-size:14px;color:var(--soft);font-weight:500">Artwork</h2><button class="x" id="info-close" type="button" aria-label="Close and keep walking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+ <header><h2 style="font-size:14px;color:var(--soft);font-weight:500">Artwork</h2><button class="x" id="info-close" type="button" aria-label="Close and keep climbing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
  <img id="info-img" alt="">
  <div class="info-body">
   <h3 id="info-title"></h3>
@@ -233,20 +234,20 @@ body:not(.live) .top,body:not(.live) .pad,body:not(.live) .mapbox{opacity:0}
 <p class="toast" id="toast" role="status"></p>
 
 <section class="sheet" id="list" hidden aria-labelledby="list-h">
- <header><h2 id="list-h">All 60 artworks</h2><button class="chip dark" id="list-close" type="button">Back to 3D walk</button></header>
+ <header><h2 id="list-h">All 60 artworks</h2><button class="chip dark" id="list-close" type="button">Back to the staircase</button></header>
  <ul id="list-grid"></ul>
 </section>
 
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-h">
  <div class="card">
   <p class="k">CreArt Canada · Gallery</p>
-  <h2 id="intro-h">Walk through 60 past entries</h2>
-  <p>Five rooms of artwork by young artists aged 5 to 18, hung left to right. Walk at your own pace, or jump straight to a name.</p>
+  <h2 id="intro-h">Climb through 60 past entries</h2>
+  <p>One round tower, a spiral stair, five levels of artwork by young artists aged 5 to 18. Look across the open middle to see every level at once.</p>
   <ul class="how">
-   <li><b>Walk</b>Hold the arrow buttons, or use the arrow keys.</li>
+   <li><b>Climb</b>Hold the up and down buttons, use the arrow keys, or scroll.</li>
    <li><b>Look around</b>Drag anywhere on the screen.</li>
-   <li><b>See a painting</b>Select it to walk up and read its label.</li>
-   <li><b>Find someone</b>Search by artist, title or room.</li>
+   <li><b>See a painting</b>Select it to step up close and read its label.</li>
+   <li><b>Find someone</b>Search by artist, title or level.</li>
    <li><b>Zoom in</b>Face a painting and press Space, or use the zoom button.</li>
    <li><b>Grid view</b>Switch to a flat grid of all 60 any time.</li>
   </ul>
@@ -258,6 +259,6 @@ body:not(.live) .top,body:not(.live) .pad,body:not(.live) .mapbox{opacity:0}
  </div>
 </div>
 
-<script type="module" src="js/gallery.js"></script>
+<script type="module" src="js/stair.js"></script>
 </body>
 </html>
