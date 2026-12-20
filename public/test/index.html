@@ -72,7 +72,7 @@ h2{font-size:clamp(32px,4vw,54px);line-height:1.04;letter-spacing:-.03em;font-we
 /* nav */
 .nav{position:sticky;top:0;z-index:20;background:rgba(235,229,227,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
 .nav.scrolled{border-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:28px;height:100px;max-width:none;padding:0 clamp(16px,2.2vw,36px) 0 clamp(10px,1.4vw,22px)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:100px;max-width:none;padding:0 clamp(16px,2.4vw,40px)}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
 .mark i{width:22px;height:22px;border-radius:50%;border:2.5px solid currentColor;position:relative;display:block}
 .mark i::after{content:"";position:absolute;left:5px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
@@ -80,8 +80,8 @@ h2{font-size:clamp(32px,4vw,54px);line-height:1.04;letter-spacing:-.03em;font-we
 .links a{text-decoration:none;padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1.5px no-repeat;transition:background-size .25s}
 .links a:hover{background-size:100% 1.5px}
 .menu{display:none;margin-left:auto;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font:500 15px "Nunito Sans",sans-serif;color:inherit;cursor:pointer}
-@media(max-width:900px){
- .links{display:none;position:fixed;inset:68px 0 auto 0;flex-direction:column;gap:0;background:var(--bg);padding:8px var(--gut) 20px;border-bottom:1px solid var(--line);font-size:20px}
+@media(max-width:1100px){
+ .links{display:none;position:fixed;inset:100px 0 auto 0;flex-direction:column;gap:0;background:var(--bg);padding:8px var(--gut) 20px;border-bottom:1px solid var(--line);font-size:20px}
  .links.open{display:flex}
  .links a{padding:12px 0}
  .menu{display:inline-flex;align-items:center}
@@ -326,6 +326,13 @@ footer .brand{margin-bottom:14px}
 .hero .pause:hover{color:var(--ink)}
 @media(max-width:760px){.hero-foot .wrap{align-items:stretch}.hero-foot h1{font-size:24px}.theme-k{top:64px}.wordrow{top:31%}}
 @media(max-width:760px) and (max-height:720px){.theme-k{top:40px}.wordrow{top:28%}.hero-foot h1{font-size:21px}}
+/* balanced top bar: logo left, links centred, one button right, equal margins */
+@media(min-width:1101px){
+ .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:24px}
+ .nav .links{margin:0;justify-self:center;gap:clamp(20px,2.2vw,34px);font-size:16.5px;font-weight:600}
+ .nav .btn.sm{justify-self:end;min-height:52px;padding:0 26px;font-size:16px}
+}
+@media(max-width:1100px){.links{inset:100px 0 auto 0}.menu{margin-left:auto;border-radius:10px}.nav .wrap{justify-content:space-between}}
 </style>
 <link rel="stylesheet" href="css/brand.css">
 </head>
