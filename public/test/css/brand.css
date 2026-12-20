@@ -24,9 +24,26 @@ h1 em,h2 em,.word em,.quote em,.tag em,.wordmark em{font-style:normal;background
 .kicker::before{content:none}
 
 /* the official logo, with the name set plainly beside it */
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;white-space:nowrap;min-height:44px}
-.brand img{width:38px;height:38px;flex:none}
-.wordmark{font-weight:700!important;font-size:18px;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;white-space:nowrap;min-height:44px}
+.brand img{width:68px;height:68px;flex:none}
+.wordmark{font-weight:800!important;font-size:21px;letter-spacing:-.015em}
+@media(max-width:760px){.brand img{width:52px;height:52px}.wordmark{font-size:18px}}
+
+/* the logo paints itself: the brush C sweeps round the globe, then settles.
+   Hovering the logo paints it again. */
+@property --sweep{syntax:"<angle>";inherits:false;initial-value:360deg}
+.brand img{
+ --sweep:360deg;
+ -webkit-mask-image:conic-gradient(from calc(-8deg - var(--sweep)),#000 calc(var(--sweep) + 2deg),transparent calc(var(--sweep) + 10deg));
+ mask-image:conic-gradient(from calc(-8deg - var(--sweep)),#000 calc(var(--sweep) + 2deg),transparent calc(var(--sweep) + 10deg));
+ transform-origin:50% 50%;
+ animation:logo-paint 1.25s cubic-bezier(.6,.05,.25,1) .15s both,logo-settle .9s cubic-bezier(.3,1.6,.45,1) .15s both;
+}
+.brand:hover img,.brand:focus-visible img{animation:logo-paint .8s cubic-bezier(.6,.05,.25,1) both,logo-flick .7s cubic-bezier(.3,1.6,.45,1) both}
+@keyframes logo-paint{from{--sweep:0deg}to{--sweep:360deg}}
+@keyframes logo-settle{from{transform:rotate(-40deg) scale(.7)}to{transform:none}}
+@keyframes logo-flick{0%{transform:none}35%{transform:rotate(-14deg) scale(1.08)}100%{transform:none}}
+@media (prefers-reduced-motion: reduce){.brand img,.brand:hover img{animation:none;-webkit-mask-image:none;mask-image:none}}
 .wordmark em{margin-left:.25em}
 
 /* buttons: soft corners, calm hover */
@@ -68,3 +85,6 @@ h1 em,h2 em,.word em,.quote em,.tag em,.wordmark em{font-style:normal;background
 .on-dark .tabs>*:hover,.on-dark .tabs>[aria-pressed="true"],.on-dark .tabs>[aria-current]{color:#fff}
 
 @media (prefers-reduced-motion: reduce){.tabs>*::after{transition:none}}
+
+/* on dark grounds the pale globe needs its own light disc */
+.bar .brand img,.brand.light img,.dark .brand img{background:#f6f3ee;border-radius:50%;padding:4px;box-sizing:border-box}

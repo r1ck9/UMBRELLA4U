@@ -20,7 +20,7 @@
 <style>
 :root{--bg:#ebe5e3;--surface:#e1dad7;--ink:#2b2622;--soft:#5f5751;--accent:#0f7d45;--line:rgba(43,38,34,.16);--dark:#2b2622;--on-dark:#efe9e6;--wrap:1240px;--gut:max(20px,4vw)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Nunito Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -66,13 +66,13 @@ h2{font-size:clamp(32px,4vw,54px);line-height:1.04;letter-spacing:-.03em;font-we
 @media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}.head .lead{justify-self:start}}
 /* one section per screen on desktop */
 @media(min-width:900px) and (min-height:700px){
- main>section:not(.hero){min-height:calc(100svh - 68px);display:flex;align-items:center}
+ main>section:not(.hero){min-height:calc(100svh - 88px);display:flex;align-items:center}
  main>section:not(.hero)>.wrap{width:100%}
 }
 /* nav */
 .nav{position:sticky;top:0;z-index:20;background:rgba(235,229,227,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
 .nav.scrolled{border-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:88px}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
 .mark i{width:22px;height:22px;border-radius:50%;border:2.5px solid currentColor;position:relative;display:block}
 .mark i::after{content:"";position:absolute;left:5px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
@@ -104,7 +104,7 @@ h2{font-size:clamp(32px,4vw,54px);line-height:1.04;letter-spacing:-.03em;font-we
 .fr img{width:100%;height:100%;object-fit:cover}
 
 /* hero */
-.hero{position:relative;height:calc(100svh - 68px);min-height:620px;padding:0;overflow:hidden;background:var(--bg)}
+.hero{position:relative;height:calc(100svh - 88px);min-height:620px;padding:0;overflow:hidden;background:var(--bg)}
 .ring-wrap{position:absolute;inset:0;z-index:0;perspective:1100px;perspective-origin:50% 40%}
 .ring{position:absolute;left:50%;top:42%;transform-style:preserve-3d;will-change:transform}
 .ring .fr{position:absolute;left:0;top:0;padding:0;border:solid #f7f6f3;backface-visibility:hidden;box-shadow:0 0 0 2px var(--ink),0 16px 30px -14px rgba(43,38,34,.45)}
@@ -315,7 +315,7 @@ footer .brand{margin-bottom:14px}
 .lt:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:4px}
 .lt.swap{background-position:50% 160%;transition:background-position .45s cubic-bezier(.6,0,.8,.3)}
 @media(max-width:760px){.theme-k{top:110px}.wordrow{top:40%;flex-wrap:nowrap;padding:0 10px}.lt{font-size:20vw;letter-spacing:-.06em}}
-@media(max-width:760px) and (max-height:720px){.theme-k{top:84px}.wordrow{top:30%}.wordrow.two{top:31%}.wordrow.two .lt{font-size:17vw}}
+@media(max-width:760px) and (max-height:720px){.theme-k{top:84px}.wordrow{top:30%}}
 @media(min-width:761px){.wordrow{top:42%}}
 /* centred hero: the word, then one quiet column under it */
 .hero-foot .wrap{flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:0}
@@ -324,13 +324,8 @@ footer .brand{margin-bottom:14px}
 .hero .dates{text-align:center;margin:18px 0 0;font-size:15px;color:var(--soft);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px}
 .hero .pause{position:static;min-height:44px;padding:0 4px;border:0;background:none;border-radius:0;font:600 14px/1 var(--sans);color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .hero .pause:hover{color:var(--ink)}
-/* two-line word for the CreArt Canada version */
-.wordrow.two{flex-direction:column;align-items:center;gap:.02em}
-.wordrow.two .line{display:flex;justify-content:center}
-.wordrow.two .lt{font-size:clamp(64px,min(14vw,24vh),250px);text-transform:none;letter-spacing:-.045em}
-.wordrow.two{top:40%}
-@media(max-width:760px){.hero-foot .wrap{align-items:stretch}.hero-foot h1{font-size:24px}.theme-k{top:64px}.wordrow,.wordrow.two{top:31%}.wordrow.two .lt{font-size:22vw}}
-@media(max-width:760px) and (max-height:720px){.theme-k{top:40px}.wordrow,.wordrow.two{top:28%}.wordrow.two .lt{font-size:16vw}.hero-foot h1{font-size:21px}}
+@media(max-width:760px){.hero-foot .wrap{align-items:stretch}.hero-foot h1{font-size:24px}.theme-k{top:64px}.wordrow{top:31%}}
+@media(max-width:760px) and (max-height:720px){.theme-k{top:40px}.wordrow{top:28%}.hero-foot h1{font-size:21px}}
 </style>
 <link rel="stylesheet" href="css/brand.css">
 </head>
@@ -595,20 +590,11 @@ const dress = l => {
   l.b.style.backgroundImage = `url(art/${l.a.id}.jpg)`;
   l.b.setAttribute('aria-label', `Letter ${l.b.textContent}, showing ${l.a.title} by ${l.a.artist}`);
 };
-const creart = new URLSearchParams(location.search).get('hero') === 'creart';
-const rows = creart ? ['CreArt', 'Canada'] : ['Embrace'];
-if (creart) {
-  word.classList.add('two');
-  word.setAttribute('aria-label', 'CreArt Canada. Each letter shows a past entry; select one to find it in the 3D gallery.');
-  document.querySelector('.theme-k').textContent = 'The 2027 theme is Embrace';
-}
-const chars = rows.flatMap((w, r) => [...w].map(ch => [ch, r]));
-const lines = rows.map(() => { if (!creart) return word; const d = document.createElement('div'); d.className = 'line'; word.appendChild(d); return d; });
-const letters = chars.map(([ch, row], i) => {
+const letters = [...'Embrace'].map((ch, i) => {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'lt'; b.textContent = ch;
   b.style.transitionDelay = reduced ? '0s' : i * .06 + 's';
-  lines[row].appendChild(b);
+  word.appendChild(b);
   const l = { b, a: null }; dress(l);
   b.addEventListener('click', () => { location.href = `gallery.html#${l.a.id}`; });
   return l;

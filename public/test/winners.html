@@ -20,7 +20,7 @@
  --gold:#c9a24a;--gold-hi:#ecd28a;--silver:#a9aaa6;--bronze:#a8693d;
  --room-gold:#0e1030;--room-silver:#e8e5e1;--room-bronze:#d8cfc4}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Nunito Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -31,7 +31,7 @@ h1,h2,h3,p{margin:0}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
 
 /* top bar: the floor plan of the show */
-.bar{position:fixed;inset:0 0 auto;z-index:40;height:64px;display:flex;align-items:center;gap:24px;padding:0 var(--gut);color:#efe9e4;transition:background-color .3s,color .3s,box-shadow .3s}
+.bar{position:fixed;inset:0 0 auto;z-index:40;height:84px;display:flex;align-items:center;gap:24px;padding:0 var(--gut);color:#efe9e4;transition:background-color .3s,color .3s,box-shadow .3s}
 .bar.lit{background:rgba(235,229,227,.92);color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap;min-height:44px}
 .mark i{width:20px;height:20px;border-radius:50%;border:2.5px solid currentColor;position:relative;display:block}
@@ -70,7 +70,7 @@ h1,h2,h3,p{margin:0}
 .label em{display:block;font-style:normal;margin-top:4px;color:var(--ink);font-weight:500}
 
 /* ---------- Gold room ---------- */
-.gold-room{position:relative;min-height:100svh;padding:118px 0 56px;background:var(--room-gold);color:#efe9e4;display:flex;flex-direction:column}
+.gold-room{position:relative;min-height:100svh;padding:136px 0 56px;background:var(--room-gold);color:#efe9e4;display:flex;flex-direction:column}
 .gold-room .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end}
 .gold-room .k{font-size:15px;font-weight:600;color:var(--gold-hi);display:flex;align-items:center;gap:10px}
 .gold-room .k::before{content:none}
