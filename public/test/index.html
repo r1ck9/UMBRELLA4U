@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CreArt Canada 2027 · International art competition for ages 5 to 18</title>
-<meta name="claude:search" content="A homepage redesign for a youth art competition for ages 5 to 18. A ring of framed children's paintings turns around the theme word Embrace, followed by sections on how to enter, age groups and prizes, and volunteering. Warm off-white with dark navy ink and the CreArt logo.">
+<meta name="claude:search" content="A homepage redesign for a youth art competition for ages 5 to 18. The theme word Embrace fills the hero, each letter a window onto a different past painting, followed by sections on how to enter, age groups and prizes, and volunteering. Warm off-white with dark navy ink and the CreArt logo.">
 <meta name="description" content="CreArt Canada is an international art competition for children and youth aged 5 to 18, run by non-profit foundations in Greater Vancouver since 2016. 2027 theme: Embrace. Online entries January 1 to June 15, 2027.">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
@@ -16,7 +16,7 @@
 <link rel="icon" href="img/brand/logo.png">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ebe5e3;--surface:#e1dad7;--ink:#2b2622;--soft:#5f5751;--accent:#0f7d45;--line:rgba(43,38,34,.16);--dark:#2b2622;--on-dark:#efe9e6;--wrap:1240px;--gut:max(20px,4vw)}
 *{box-sizing:border-box;min-width:0}
@@ -305,6 +305,18 @@ h1{font-size:clamp(34px,3.3vw,54px);max-width:26ch}
 @media(min-width:761px){.ring,.word{top:35%}}
 main>section.partners>.wrap{z-index:auto}
 footer .brand{margin-bottom:14px}
+/* the theme word, each letter a window onto one past painting */
+.theme-k{position:absolute;left:0;right:0;top:clamp(40px,8vh,84px);margin:0;text-align:center;font-weight:600;color:var(--soft);font-size:clamp(15px,1.2vw,18px)}
+.wordrow{position:absolute;left:0;right:0;top:42%;transform:translateY(-50%);display:flex;justify-content:center;padding:0 var(--gut)}
+.lt{all:unset;cursor:pointer;position:relative;font:900 clamp(84px,17.2vw,290px)/.86 "Nunito Sans",system-ui,sans-serif;letter-spacing:-.05em;text-transform:uppercase;color:transparent;-webkit-background-clip:text;background-clip:text;background-size:cover;background-position:50% 50%;background-color:var(--ink);transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .6s ease,background-position 1.2s cubic-bezier(.2,.7,.2,1);opacity:0;transform:translateY(40px)}
+.go .lt{opacity:1;transform:none}
+.lt:hover,.lt:focus-visible{transform:translateY(-3.5%) rotate(-1.5deg)}
+.lt:nth-child(even):hover,.lt:nth-child(even):focus-visible{transform:translateY(-3.5%) rotate(1.5deg)}
+.lt:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:4px}
+.lt.swap{background-position:50% 160%;transition:background-position .45s cubic-bezier(.6,0,.8,.3)}
+@media(max-width:760px){.theme-k{top:156px}.wordrow{top:40%;flex-wrap:nowrap;padding:0 10px}.lt{font-size:20vw;letter-spacing:-.06em}}
+@media(max-width:760px) and (max-height:720px){.theme-k{top:146px}.wordrow{top:33%}}
+@media(min-width:761px){.wordrow{top:42%}}
 </style>
 <link rel="stylesheet" href="css/brand.css">
 </head>
@@ -323,8 +335,8 @@ footer .brand{margin-bottom:14px}
 
 <main id="main">
  <section class="hero" aria-labelledby="h1">
-  <div class="ring-wrap" aria-hidden="true"><div class="ring" id="ring"></div></div>
-  <p class="word" data-enter><span>Embrace</span><small>The 2027 theme</small></p>
+  <p class="theme-k">The 2027 theme</p>
+  <div class="wordrow" id="word" role="group" aria-label="Embrace. Each letter shows a past entry; select one to find it in the 3D gallery."></div>
   <button class="pause" id="pause" type="button" aria-pressed="false">Pause motion</button>
   <div class="hero-foot" data-enter>
    <div class="wrap">
@@ -553,7 +565,7 @@ try {
 } catch (e) { document.getElementById('world').hidden = true; }
 </script>
 <script type="module">
-const ART = {a07:[760,619],a29:[760,625],a68:[760,527],a47:[615,760],a69:[760,609],a18:[760,624],a63:[760,512],a34:[760,628],a71:[626,760],a12:[760,552],a57:[760,635],a19:[611,760],a62:[760,544],a48:[760,637]};
+import { ARTWORKS } from './js/artworks.js';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // nav: border on scroll, phone menu
 const nav = document.getElementById('nav'), menu = document.getElementById('menu'), links = document.getElementById('links');
@@ -561,59 +573,41 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), 
 menu.addEventListener('click', () => { const o = links.classList.toggle('open'); menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'Close' : 'Menu'; });
 links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); menu.setAttribute('aria-expanded', false); menu.textContent = 'Menu'; } });
 
-// the ring of past entries around the theme word
-const ring = document.getElementById('ring');
-const hero = ring.closest('.hero');
-const mq = matchMedia('(max-width: 760px)');
-let phone, R, back;
-function build() {
-  phone = mq.matches;
-  const ids = Object.keys(ART).slice(0, phone ? 10 : 14);
-  const H = phone ? 84 : Math.min(innerHeight * 0.22, 220, innerWidth * 0.155), P = phone ? 560 : 1100;
-  ring.parentElement.style.perspective = P + 'px';
-  const pad = Math.round(H * .06);
-  const widths = ids.map(id => { const [w, h] = ART[id]; return Math.round((H - 2 * pad) * w / h + 2 * pad); });
-  // radius from the frames themselves, so they never overlap
-  R = Math.max(phone ? 250 : 560, widths.reduce((a, b) => a + b, 0) * 1.18 / (2 * Math.PI));
-  back = phone ? -R * 1.6 : -R * 1.25;
-  ring.textContent = '';
-  ids.forEach((id, i) => {
-    const fw = widths[i], a = i * 360 / ids.length;
-    for (const inner of [false, true]) {
-      const f = document.createElement('figure');
-      f.className = 'fr';
-      f.style.cssText = `width:${fw}px;height:${H}px;border-width:${pad}px;margin:${-H / 2}px 0 0 ${-fw / 2}px;transform:rotateY(${a}deg) translateZ(${inner ? R - 2 : R}px)${inner ? ' rotateY(180deg)' : ''}`;
-      f.innerHTML = `<img src="art/${id}.jpg" alt="">`;
-      ring.appendChild(f);
-    }
-  });
-}
-build();
-let lastW = innerWidth, rt;
-addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - lastW) > 40 || mq.matches !== phone) { lastW = innerWidth; build(); } }, 200); });
-let px = 0, py = 0, tx = 0, ty = 0, spin = 0, paused = reduced, last = performance.now(), visible = true, intro = 0;
+// the theme word: seven letters, each a window onto one past painting
+const word = document.getElementById('word');
+const deck = ARTWORKS.slice().sort(() => Math.random() - .5);   // dressed differently on each visit
+let next = 0;
+const dress = l => {
+  l.a = deck[next++ % deck.length];
+  l.b.style.backgroundImage = `url(art/${l.a.id}.jpg)`;
+  l.b.setAttribute('aria-label', `Letter ${l.b.textContent.toUpperCase()}, showing ${l.a.title} by ${l.a.artist}`);
+};
+const letters = [...'Embrace'].map((ch, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'lt'; b.textContent = ch;
+  b.style.transitionDelay = reduced ? '0s' : i * .07 + 's';
+  word.appendChild(b);
+  const l = { b, a: null }; dress(l);
+  b.addEventListener('click', () => { location.href = `gallery.html#${l.a.id}`; });
+  return l;
+});
+requestAnimationFrame(() => setTimeout(() => { word.classList.add('go'); setTimeout(() => letters.forEach(l => l.b.style.transitionDelay = ''), 1200); }, 80));
+// every few seconds one letter changes its painting; hover or the pause button holds them
+let paused = reduced, hold = false, k = 0;
 const pause = document.getElementById('pause');
 const setPause = v => { paused = v; pause.setAttribute('aria-pressed', v); pause.textContent = v ? 'Play motion' : 'Pause motion'; };
 setPause(paused);
 if (reduced) pause.hidden = true;
 pause.addEventListener('click', () => setPause(!paused));
-addEventListener('pointermove', e => { if (reduced) return; tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, {passive: true});
-new IntersectionObserver(es => visible = es[0].isIntersecting).observe(hero);
-const frame = now => {
-  const dt = Math.min(64, now - last); last = now;
-  if (visible) {
-    if (!paused) spin += dt * 0.006;
-    if (paused) { tx = 0; ty = 0; }
-    intro = Math.min(1, intro + dt / 1600);
-    const k = reduced ? 1 : 1 - Math.pow(1 - intro, 3);
-    px += (tx - px) * .05; py += (ty - py) * .05;
-    const tilt = (phone ? -22 : -16) - py * 4;
-    ring.style.transform = `translateZ(${(back - (1 - k) * 500).toFixed(1)}px) rotateX(${tilt.toFixed(2)}deg) rotateY(${(spin + px * 10 - (1 - k) * 40).toFixed(2)}deg)`;
-    ring.style.opacity = k;
-  }
-  requestAnimationFrame(frame);
-};
-requestAnimationFrame(frame);
+word.addEventListener('pointerenter', () => hold = true);
+word.addEventListener('pointerleave', () => hold = false);
+setInterval(() => {
+  if (paused || hold || document.hidden || scrollY > innerHeight) return;
+  const l = letters[(k = (k + 3) % letters.length)];
+  new Image().src = `art/${deck[next % deck.length].id}.jpg`;
+  l.b.classList.add('swap');
+  setTimeout(() => { dress(l); l.b.style.transition = 'none'; l.b.style.backgroundPosition = '50% -60%'; l.b.classList.remove('swap'); void l.b.offsetWidth; l.b.style.transition = ''; l.b.style.backgroundPosition = ''; }, 470);
+}, 2600);
 </script>
 </body>
 </html>
