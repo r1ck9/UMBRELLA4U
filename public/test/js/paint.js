@@ -3,7 +3,9 @@
 //   <i class="splat" data-c="gold" data-seed="4" style="--s:220px;left:-60px;top:20%"></i>
 //   <span class="brush" data-c="green">word</span>
 //   <i class="drips" data-c="#ebe5e3" data-seed="2"></i>
-export const PAINT = { green: '#0f7d45', gold: '#f0b429', red: '#e0473a', blue: '#2f6fd0', pink: '#ec6f9c', teal: '#1aa39a', ink: '#2b2622', sky: '#93cdf2', mint: '#8fdbb3' };
+export const PAINT = { green: '#0f7d45', gold: '#f0b429', red: '#ee4f46', blue: '#2f6fd0', pink: '#e8336f', teal: '#1aa39a', ink: '#2b2622', sky: '#93cdf2', mint: '#8fdbb3',
+  // the logo's own colours
+  orange: '#f7931e', red2: '#ee4f46', magenta: '#e8336f', navy: '#23275a', peach: '#fbc48a' };
 const col = c => PAINT[c] || c || PAINT.green;
 
 function rng(seed) { let s = (seed * 2654435761) >>> 0 || 1; return () => ((s = (s ^ (s << 13)) >>> 0, s = (s ^ (s >>> 17)) >>> 0, s = (s ^ (s << 5)) >>> 0) % 100000) / 100000; }
@@ -69,7 +71,7 @@ export function paintPage(root = document) {
 }
 
 // pressing a button throws a little paint from the pointer
-const BURST = ['green', 'gold', 'red', 'blue', 'pink', 'teal'];
+const BURST = ['orange', 'red', 'pink', 'navy'];
 let burstN = 0;
 export function paintBursts(selector = '.btn') {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

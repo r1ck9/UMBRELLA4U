@@ -9,19 +9,19 @@
 <meta name="description" content="The Gold, Silver and Bronze winners of the 2025 CreArt Canada competition, hung like an exhibition: a Gold room, a Silver hall and a Bronze salon.">
 <meta name="page-type" content="service">
 <meta name="site-kind" content="other">
-<meta name="theme-color" content="#1d2621">
+<meta name="theme-color" content="#0e1030">
 <meta property="og:title" content="CreArt Canada · 2025 award winners">
 <meta property="og:description" content="Gold, Silver and Bronze winners of the 2025 competition, ages 5 to 18.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22none%22 stroke=%22%232b2622%22 stroke-width=%223.5%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224.5%22 fill=%22%230f7d45%22/%3E%3C/svg%3E">
+<link rel="icon" href="img/brand/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ebe5e3;--ink:#2b2622;--soft:#5f5751;--accent:#0f7d45;--line:rgba(43,38,34,.16);--gut:max(20px,4vw);--wrap:1320px;
  --gold:#c9a24a;--gold-hi:#ecd28a;--silver:#a9aaa6;--bronze:#a8693d;
- --room-gold:#1d2621;--room-silver:#e8e5e1;--room-bronze:#d8cfc4}
+ --room-gold:#0e1030;--room-silver:#e8e5e1;--room-bronze:#d8cfc4}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3,p{margin:0}
@@ -47,7 +47,7 @@ h1,h2,h3,p{margin:0}
 @media(max-width:860px){.rooms small,.bar .btn{display:none}.rooms a{padding:0 10px}}
 @media(max-width:520px){.rooms a span{display:none}.rooms a{padding:0 12px}}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:500 16px/1 Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;color:inherit;background:none;box-shadow:inset 0 0 0 1.5px currentColor;transition:transform .18s cubic-bezier(.2,.7,.2,1),background-color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:500 16px/1 Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;color:inherit;background:none;box-shadow:inset 0 0 0 1.5px currentColor;transition:transform .18s cubic-bezier(.2,.7,.2,1),background-color .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:translateY(0) scale(.97)}
 .btn.pri{background:var(--ink);color:#f6f2f0;box-shadow:none}
@@ -70,7 +70,7 @@ h1,h2,h3,p{margin:0}
 .label em{display:block;font-style:normal;margin-top:4px;color:var(--ink);font-weight:500}
 
 /* ---------- Gold room ---------- */
-.gold-room{position:relative;min-height:100svh;padding:118px 0 56px;background:radial-gradient(ellipse 70% 50% at 50% 0,#2a3830,var(--room-gold) 70%);color:#efe9e4;display:flex;flex-direction:column}
+.gold-room{position:relative;min-height:100svh;padding:118px 0 56px;background:radial-gradient(ellipse 70% 50% at 50% 0,#1d2152,var(--room-gold) 70%);color:#efe9e4;display:flex;flex-direction:column}
 .gold-room .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end}
 .gold-room .k{font-size:15px;font-weight:600;color:var(--gold-hi);display:flex;align-items:center;gap:10px}
 .gold-room .k::before{content:"";width:28px;height:1.5px;background:currentColor}
@@ -177,12 +177,23 @@ footer{padding:28px var(--gut);font-size:13.5px;color:var(--soft);border-top:1px
 @keyframes enter{from{opacity:0;transform:translateY(16px)}}
 .gold-wall figure[data-enter]:nth-child(2){animation-delay:.1s}.gold-wall figure[data-enter]:nth-child(3){animation-delay:.2s}.gold-wall figure[data-enter]:nth-child(4){animation-delay:.3s}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* brand fixes for this page */
+.gold-room h1{color:#f3efe8}
+.gold-room .k{color:#f2b66d}
+.bar .brand{color:inherit}
+.bar .wordmark{font-size:23px}
+.rooms a{border-radius:6px}
+.years a,.years span,.ages button{border-radius:6px}
+.room h2{font-size:clamp(40px,4.6vw,66px)}
+.after h2{font-size:clamp(40px,5vw,72px)}
+.plaque b{font-family:var(--sans)}
 </style>
+<link rel="stylesheet" href="css/brand.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the artworks</a>
 <header class="bar" id="bar">
- <a class="mark" href="index.html"><i></i>CreArt Canada</a>
+ <a class="brand" href="index.html" aria-label="CreArt Canada home"><img src="img/brand/logo.png" width="40" height="40" alt=""><span class="wordmark">CreArt<em>Canada</em></span></a>
  <nav class="rooms" aria-label="Rooms">
   <a class="g" href="#gold" aria-label="Gold room"><i></i><span>Gold</span> <small id="n-gold"></small></a>
   <a class="s" href="#silver" aria-label="Silver hall"><i></i><span>Silver</span> <small id="n-silver"></small></a>
@@ -216,7 +227,7 @@ footer{padding:28px var(--gut);font-size:13.5px;color:var(--soft);border-top:1px
  </section>
 
  <section class="room silver" id="silver" aria-labelledby="silver-h">
-  <i class="drips" data-c="#1d2621" data-seed="311"></i><i class="splat" data-c="#b9bab5" data-seed="313" style="--s:clamp(150px,16vw,250px);left:-5%;top:22%"></i>
+  <i class="drips" data-c="#0e1030" data-seed="311"></i><i class="splat" data-c="#b9bab5" data-seed="313" style="--s:clamp(150px,16vw,250px);left:-5%;top:22%"></i>
   <div class="wrap">
    <div class="head">
     <div><p class="k"><i></i>Silver hall</p><h2 id="silver-h">Twelve <span class="brush" data-c="#c9cac6" data-seed="331">Silver</span> awards</h2></div>
