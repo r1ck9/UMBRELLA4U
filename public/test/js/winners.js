@@ -1,8 +1,6 @@
 // The winners' rooms: Gold on a lit feature wall, Silver on one centre line, Bronze in a salon hang,
 // and a viewing room for any single work.
 import { WINNERS } from './winners-data.js';
-import { addPaintCSS, paintPage, paintBursts } from './paint.js';
-addPaintCSS(); paintPage(); paintBursts('.btn, .ages button, .rooms a');
 
 const $ = s => document.querySelector(s);
 const COLOUR = { Gold: 'var(--gold)', Silver: 'var(--silver)', Bronze: 'var(--bronze)' };

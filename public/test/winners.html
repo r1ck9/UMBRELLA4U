@@ -14,14 +14,14 @@
 <meta property="og:description" content="Gold, Silver and Bronze winners of the 2025 competition, ages 5 to 18.">
 <link rel="icon" href="img/brand/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ebe5e3;--ink:#2b2622;--soft:#5f5751;--accent:#0f7d45;--line:rgba(43,38,34,.16);--gut:max(20px,4vw);--wrap:1320px;
  --gold:#c9a24a;--gold-hi:#ecd28a;--silver:#a9aaa6;--bronze:#a8693d;
  --room-gold:#0e1030;--room-silver:#e8e5e1;--room-bronze:#d8cfc4}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Nunito Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3,p{margin:0}
@@ -38,7 +38,7 @@ h1,h2,h3,p{margin:0}
 .mark i::after{content:"";position:absolute;left:4.5px;top:4.5px;width:6px;height:6px;border-radius:50%;background:#7fd3a6}
 .bar.lit .mark i::after{background:var(--accent)}
 .rooms{display:flex;gap:4px;margin-left:auto}
-.rooms a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;transition:background-color .2s}
+.rooms a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:500;transition:background-color .2s}
 .rooms a:hover{background:rgba(127,127,127,.16)}
 .rooms a i{width:10px;height:10px;border-radius:50%}
 .rooms .g i{background:var(--gold)}.rooms .s i{background:var(--silver)}.rooms .b i{background:var(--bronze)}
@@ -47,7 +47,7 @@ h1,h2,h3,p{margin:0}
 @media(max-width:860px){.rooms small,.bar .btn{display:none}.rooms a{padding:0 10px}}
 @media(max-width:520px){.rooms a span{display:none}.rooms a{padding:0 12px}}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:500 16px/1 Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;color:inherit;background:none;box-shadow:inset 0 0 0 1.5px currentColor;transition:transform .18s cubic-bezier(.2,.7,.2,1),background-color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:10px;font:500 16px/1 "Nunito Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;color:inherit;background:none;box-shadow:inset 0 0 0 1.5px currentColor;transition:transform .18s cubic-bezier(.2,.7,.2,1),background-color .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:translateY(0) scale(.97)}
 .btn.pri{background:var(--ink);color:#f6f2f0;box-shadow:none}
@@ -70,25 +70,20 @@ h1,h2,h3,p{margin:0}
 .label em{display:block;font-style:normal;margin-top:4px;color:var(--ink);font-weight:500}
 
 /* ---------- Gold room ---------- */
-.gold-room{position:relative;min-height:100svh;padding:118px 0 56px;background:radial-gradient(ellipse 70% 50% at 50% 0,#1d2152,var(--room-gold) 70%);color:#efe9e4;display:flex;flex-direction:column}
+.gold-room{position:relative;min-height:100svh;padding:118px 0 56px;background:var(--room-gold);color:#efe9e4;display:flex;flex-direction:column}
 .gold-room .intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end}
 .gold-room .k{font-size:15px;font-weight:600;color:var(--gold-hi);display:flex;align-items:center;gap:10px}
-.gold-room .k::before{content:"";width:28px;height:1.5px;background:currentColor}
+.gold-room .k::before{content:none}
 .gold-room h1{margin-top:14px;font-size:clamp(40px,5.4vw,84px);line-height:.98;letter-spacing:-.045em;font-weight:600;max-width:14ch}
 .gold-room .lead{font-size:clamp(17px,1.3vw,20px);color:#c4bcb5;max-width:44ch;justify-self:end}
-.years{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
-.years a,.years span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;font-size:14.5px;font-weight:500;text-decoration:none;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1.5px rgba(239,233,228,.28);transition:background-color .2s}
-.years span{background:#efe9e4;color:var(--room-gold);box-shadow:none}
-.years a:hover{background:rgba(239,233,228,.1)}
 .gold-wall{flex:1;display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,3.6vw,64px);margin:clamp(36px,6vh,72px) auto 0;padding:0 var(--gut);width:100%;max-width:var(--wrap)}
 .gold-wall figure{margin:0;display:flex;flex-direction:column;align-items:center;position:relative;flex:0 1 auto}
 /* a brass picture light above each work, and its pool of light on the wall */
-.gold-wall figure::before{content:"";position:absolute;left:50%;top:-34px;width:56%;height:7px;transform:translateX(-50%);border-radius:4px;background:linear-gradient(#e9d08a,#9c7a33);box-shadow:0 2px 3px rgba(0,0,0,.5)}
-.gold-wall figure::after{content:"";position:absolute;left:-18%;right:-18%;top:-30px;height:120%;background:radial-gradient(ellipse 50% 60% at 50% 0,rgba(255,236,190,.22),transparent 70%);pointer-events:none;z-index:0}
+.gold-wall figure::before{content:"";position:absolute;left:50%;top:-34px;width:56%;height:7px;transform:translateX(-50%);border-radius:4px;background:#c9a24a;box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.gold-wall figure::after{content:none}
 .gold-wall .work{z-index:1;width:var(--w)}
 .gold-wall .work .fr{--fw:6px;box-shadow:0 0 0 6px #0d0c0b,0 0 0 8px #6b5524,0 34px 50px -22px rgba(0,0,0,.85)}
-.plaque{z-index:1;margin-top:28px;padding:10px 16px 11px;min-width:150px;text-align:center;border-radius:3px;background:linear-gradient(160deg,#f1dc9c,#c9a24a 45%,#a4802f);color:#2a2112;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 12px -6px rgba(0,0,0,.6)}
-.plaque b{display:block;font-size:12.5px;letter-spacing:.14em;font-weight:700;text-transform:uppercase}
+.plaque{z-index:1;margin-top:28px;padding:10px 16px 11px;min-width:150px;text-align:center;border-radius:3px;background:#d6b25c;color:#2a2112;box-shadow:0 6px 14px -8px rgba(0,0,0,.5);font-size:12.5px;letter-spacing:.14em;font-weight:700;text-transform:uppercase}
 .plaque span{display:block;font-size:13.5px;font-weight:500;margin-top:2px}
 @media(max-width:860px){
  .gold-room .intro{grid-template-columns:minmax(0,1fr)}
@@ -108,15 +103,10 @@ h1,h2,h3,p{margin:0}
 .room .k i{width:11px;height:11px;border-radius:50%}
 .room h2{margin-top:12px;font-size:clamp(34px,4.2vw,60px);line-height:1;letter-spacing:-.04em;font-weight:600;max-width:15ch}
 .room .lead{color:var(--soft);max-width:44ch;justify-self:end;font-size:clamp(16px,1.2vw,19px)}
-.ages{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px}
-.ages button{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:500;box-shadow:inset 0 0 0 1.5px var(--line);transition:background-color .2s,color .2s}
-.ages button:hover{background:rgba(43,38,34,.06)}
-.ages button[aria-pressed="true"]{background:var(--ink);color:#f6f2f0;box-shadow:none}
-.ages button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(max-width:860px){.room .head{grid-template-columns:minmax(0,1fr)}.room .lead{justify-self:start}}
 
 /* ---------- Silver hall: every work hung on one centre line ---------- */
-.silver{background:linear-gradient(var(--room-silver) 0 86%,#d9d4ce 86%)}
+.silver{background:var(--room-silver)}
 .silver .k i{background:var(--silver)}
 .line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:64px clamp(24px,3vw,48px);margin-top:clamp(48px,7vh,80px)}
 .line figure{margin:0;display:flex;gap:18px;align-items:flex-end}
@@ -138,7 +128,7 @@ h1,h2,h3,p{margin:0}
 .salon .work .fr span{height:100%}
 .salon .work img{height:100%;object-fit:cover}
 .salon .work[hidden]{display:none}
-.salon .tag{position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:rgba(250,249,246,.94);font-size:12px;font-weight:600;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+.salon .tag{position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:10px;background:rgba(250,249,246,.94);font-size:12px;font-weight:600;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
 .salon .tag i{width:7px;height:7px;border-radius:50%;background:var(--bronze)}
 .salon .work:hover .tag,.salon .work:focus-visible .tag{opacity:1;transform:none}
 @media(max-width:700px){.salon{gap:12px}.salon .work{--rh:120px}}
@@ -152,7 +142,7 @@ h1,h2,h3,p{margin:0}
 footer{padding:28px var(--gut);font-size:13.5px;color:var(--soft);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 /* ---------- the viewing room ---------- */
-.view{position:fixed;inset:0;z-index:70;display:grid;grid-template-columns:minmax(0,1fr) 320px;background:radial-gradient(ellipse 50% 60% at 40% 42%,#3a332e,#151210 75%);color:#efe9e4;opacity:0;pointer-events:none;transition:opacity .3s}
+.view{position:fixed;inset:0;z-index:70;display:grid;grid-template-columns:minmax(0,1fr) 320px;background:#16171f;color:#efe9e4;opacity:0;pointer-events:none;transition:opacity .3s}
 .view.on{opacity:1;pointer-events:auto}
 .view .stagearea{display:grid;place-items:center;padding:72px 32px 40px;min-height:0}
 .view .fr{background:#faf9f6;padding:clamp(14px,1.8vw,26px);box-shadow:0 0 0 6px #0d0c0b,0 50px 90px -30px rgba(0,0,0,.9);transform:scale(.94);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
@@ -179,14 +169,18 @@ footer{padding:28px var(--gut);font-size:13.5px;color:var(--soft);border-top:1px
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /* brand fixes for this page */
 .gold-room h1{color:#f3efe8}
-.gold-room .k{color:#f2b66d}
+.gold-room .k{color:#d9b874}
 .bar .brand{color:inherit}
 .bar .wordmark{font-size:23px}
-.rooms a{border-radius:6px}
-.years a,.years span,.ages button{border-radius:6px}
+.rooms a{border-radius:10px}
 .room h2{font-size:clamp(40px,4.6vw,66px)}
 .after h2{font-size:clamp(40px,5vw,72px)}
 .plaque b{font-family:var(--sans)}
+.gold-room .years{margin-top:22px;max-width:max-content}
+.gold-room .tabs{border-color:rgba(255,255,255,.16)}
+.gold-room .tabs>*{color:#b9bccc}
+.gold-room .tabs>*:hover,.gold-room .tabs>[aria-current]{color:#fff}
+.ages{margin-top:26px;max-width:max-content}
 </style>
 <link rel="stylesheet" href="css/brand.css">
 </head>
@@ -204,7 +198,6 @@ footer{padding:28px var(--gut);font-size:13.5px;color:var(--soft);border-top:1px
 
 <main id="main">
  <section class="gold-room" id="gold" aria-labelledby="gold-h">
-  <i class="splat" data-c="#c9a24a" data-seed="301" style="--s:clamp(140px,15vw,240px);right:-5%;bottom:-3%;opacity:.5"></i><i class="splat" data-c="#c9a24a" data-seed="307" style="--s:clamp(70px,7vw,110px);left:2%;bottom:6%;opacity:.5"></i>
   <div class="wrap">
    <div class="intro" data-enter>
     <div>
@@ -213,7 +206,7 @@ footer{padding:28px var(--gut);font-size:13.5px;color:var(--soft);border-top:1px
     </div>
     <div>
      <p class="lead">The international jury gave four Gold awards in Traditional Art, one in each age group. Silver and Bronze hang in the rooms below.</p>
-     <div class="years" aria-label="Edition">
+     <div class="years tabs" aria-label="Edition">
       <span aria-current="page">2025</span>
       <a href="https://www.creartcanada.com/2023-painting-categories">2023</a>
       <a href="https://www.creartcanada.com/2021-painting-categories">2021</a>
@@ -227,33 +220,30 @@ footer{padding:28px var(--gut);font-size:13.5px;color:var(--soft);border-top:1px
  </section>
 
  <section class="room silver" id="silver" aria-labelledby="silver-h">
-  <i class="drips" data-c="#0e1030" data-seed="311"></i><i class="splat" data-c="#b9bab5" data-seed="313" style="--s:clamp(150px,16vw,250px);left:-5%;top:22%"></i>
   <div class="wrap">
    <div class="head">
-    <div><p class="k"><i></i>Silver hall</p><h2 id="silver-h">Twelve <span class="brush" data-c="#c9cac6" data-seed="331">Silver</span> awards</h2></div>
+    <div><p class="k"><i></i>Silver hall</p><h2 id="silver-h">Twelve Silver awards</h2></div>
     <p class="lead">Hung the way galleries do it: every work centred on one line at eye height, whatever its size, with its label beside it.</p>
    </div>
-   <div class="ages" role="group" aria-label="Show Silver awards for" data-room="silver"></div>
+   <div class="ages tabs" role="group" aria-label="Show Silver awards for" data-room="silver"></div>
    <div class="line" id="silver-line"></div>
   </div>
  </section>
 
  <section class="room bronze" id="bronze" aria-labelledby="bronze-h">
-  <i class="splat" data-c="#a8693d" data-seed="317" style="--s:clamp(140px,15vw,240px);right:-4%;top:5%;opacity:.85"></i>
   <div class="wrap">
    <div class="head">
-    <div><p class="k"><i></i>Bronze salon</p><h2 id="bronze-h">Twenty-four <span class="brush" data-c="#e0a679" data-seed="337">Bronze</span> awards</h2></div>
+    <div><p class="k"><i></i>Bronze salon</p><h2 id="bronze-h">Twenty-four Bronze awards</h2></div>
     <p class="lead">A salon hang, close and floor to ceiling, like an annual summer exhibition. Select any work to see it on its own.</p>
    </div>
-   <div class="ages" role="group" aria-label="Show Bronze awards for" data-room="bronze"></div>
+   <div class="ages tabs" role="group" aria-label="Show Bronze awards for" data-room="bronze"></div>
    <div class="salon" id="salon"></div>
   </div>
  </section>
 
  <section class="after" aria-labelledby="after-h">
-  <i class="splat" data-c="green" data-seed="353" style="--s:clamp(120px,14vw,220px);left:-3%;top:12%"></i><i class="splat" data-c="red" data-seed="359" style="--s:clamp(100px,11vw,180px);right:-3%;bottom:8%"></i><i class="splat" data-c="blue" data-seed="367" style="--s:60px;right:22%;top:14%"></i><i class="splat" data-c="gold" data-seed="373" style="--s:70px;left:20%;bottom:16%"></i>
   <div class="wrap">
-   <h2 id="after-h">Your work could hang <span class="brush" data-c="gold" data-seed="347">here</span> in fall 2027</h2>
+   <h2 id="after-h">Your work could hang here in fall 2027</h2>
    <p>Entries for the 2027 theme, Embrace, open January 1. Every entrant gets a certificate, and winners are shown at the fall exhibition.</p>
    <div class="acts"><a class="btn pri" href="https://www.creartcanada.com/submission-en">See the 2027 rules</a><a class="btn" href="gallery.html">Climb the gallery</a></div>
   </div>
